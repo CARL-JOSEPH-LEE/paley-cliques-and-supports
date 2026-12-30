@@ -1,0 +1,26 @@
+Clique Densities and Eigenfunction Supports in Paley Graphs
+Copyright 2026 Zhongshu Li
+Licensed under the Apache License, Version 2.0.
+
+The 50 Lean source files under Conjectures/ArxivProblems are unmodified
+copies of contributions by @carl-joseph-lee (Zhongshu Li) to Goldbach
+Proofs, distributed under the Apache License, Version 2.0. The references
+below identify the original commits and the files included from each.
+
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/05ee2af3cb8b74c370f586baff529b19959af6de/lean/Conjectures/ArxivProblems/PowerDifferenceRigidity.lean#L1-L305
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/4f1c25f617096d6531fac60acbbfe4bd595a7665/lean/Conjectures/ArxivProblems/PaleyCliqueGap.lean#L1-L31
+https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/4f1c25f617096d6531fac60acbbfe4bd595a7665/lean/Conjectures/ArxivProblems/PaleyCliqueGap
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f9c28ccd980e948512fae368988c79c3be4245ca/lean/Conjectures/ArxivProblems/PaleyDensitySpectrum.lean#L1-L3005
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean#L1-L1279
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean#L1-L410
+https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean#L1-L2047
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean#L1-L548
+https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights
+
+QuadraticLimits.lean, SecondSupport.lean and AffineWeights.lean supply
+applications of those results to the limit set, the two least distinct
+support sizes and the affine joint support minimum. Audit.lean checks
+the axiom dependencies of the local theorem declarations.
+
+Lean, Mathlib and their dependencies retain their respective licenses.

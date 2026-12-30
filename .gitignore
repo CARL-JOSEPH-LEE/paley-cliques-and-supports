@@ -1,0 +1,7 @@
+.lake/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.xdv
+*.toc
