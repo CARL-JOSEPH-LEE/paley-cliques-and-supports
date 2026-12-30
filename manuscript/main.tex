@@ -1,0 +1,1529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,booktabs,hyperref}
+\definecolor{link}{RGB}{0,0,145}
+\hypersetup{hypertexnames=false,unicode=true,colorlinks=true,allcolors=link,
+ pdfauthor={Zhongshu Li},pdftitle={Clique Densities and Eigenfunction Supports in Paley Graphs},
+ pdfsubject={Extremal combinatorics over finite fields},pdflang={en},
+ pdfkeywords={generalized Paley graph, maximal clique, eigenfunction, joint support, finite field},
+ bookmarksopen=true,bookmarksnumbered=true}
+\setlength{\parindent}{16pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.075}
+\clubpenalty=9900\widowpenalty=9900\displaywidowpenalty=9800
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newcommand{\Hd}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\refn}[1]{\unskip\nobreak\hspace{.06em}\textsuperscript{\normalfont\scriptsize\hyperlink{ref#1}{[#1]}}}
+\newcommand{\first}[1]{\hypertarget{cite#1}{}\refn{#1}}
+\begin{document}
+\pdfbookmark[0]{Clique Densities and Eigenfunction Supports in Paley Graphs}{title}
+\begin{center}
+\vspace*{8pt}
+{\fontsize{18}{22}\selectfont Clique Densities and Eigenfunction Supports\\[3pt] in Paley Graphs\par}
+\vspace{10pt}
+{\large\hypersetup{urlcolor=black}\href{https://orcid.org/0009-0000-8241-0182}{Zhongshu Li}\par}
+\vspace{2pt}
+{\normalsize\hypersetup{urlcolor=black}\href{https://www.goldbach.tech/}{Our Goldbach Community}\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+Martin and Yip asked which limits of \(|S|/q\) occur for maximal
+cliques \(S\) in \(\mathrm{GP}(q^2,d)\) with \(d\mid q+1\). For fixed \(d\ge2\)
+we obtain exactly \(\{0\}\cup\{d^{-t}:t=0,1,\ldots\}\). The two-sided
+approximation is uniform in \(d\) when \((q+1)/d\ge3\). For fixed \(d\)
+a change of coordinates puts all but boundedly many points of a dense
+clique on a subfield line. We count the conditions imposed by the
+remaining points. The same method controls cancellation in each
+nonprincipal eigenspace of the Paley graph on \(p^2\) vertices.
+The second distinct support size is \(2p-2\) for every prime \(p\ge5\).
+For fixed \(r\) and sufficiently large primes \(p\), the minimum joint
+support of \(r\) independent eigenfunctions in that eigenspace is
+\(r(p+2-r)\). We prove a sharper two-parameter formula and formalize
+the results in Lean~4.
+\end{abstract}
+\tableofcontents
+
+\section{Two questions about size}\label{sec:intro}
+
+Suppose the differences of any two distinct points of a set in
+\(\F_{q^2}\) are cubes, and \(3\mid q+1\). A line over \(\F_q\)
+can supply \(q\) points. One point off that line keeps about a third
+of them as neighbors. Two suitably chosen points keep about a ninth.
+Could a set to which no point can be added have size asymptotic
+to \(q/6\)? We show that it cannot. The main difficulty is to
+recover a line from the size of the set alone.
+
+\subsection{The reciprocal powers}
+
+Write \(q=p^e\) for a prime power, \(F=\F_q\), \(E=\F_{q^2}\), and put
+\[
+ d\ge2,\qquad d\mid q+1,\qquad m=(q+1)/d,\qquad H=(E^\times)^d .
+\]
+Two distinct elements of \(E\) are adjacent in \(\mathrm{GP}(q^2,d)\) if their
+difference belongs to \(H\). Since \(F^\times\subset H\), this gives
+an undirected graph, also in characteristic two. We use \emph{maximal}
+for maximal under inclusion. Every clique \(S\) has at most \(q\)
+points, since \((x,y)\mapsto x+\alpha y\) is injective on \(S^2\)
+for \(\alpha\in E^\times\setminus H\). Thus \(F\) is a maximum clique.
+Write
+\[
+ \mathcal S_{q,d}=\{ |S|/q:S\text{ is a maximal clique in }\mathrm{GP}(q^2,d)\},
+ \qquad L_d=\{0\}\cup\{d^{-t}:t=0,1,\ldots\}.
+\]
+For fixed \(d\), Martin and Yip\first{1} outlined constructions giving
+each positive level in \(L_d\) (Remark~6.2). In the last paragraph of
+their Section~6, p.~123, they conjectured that these levels and zero
+exhaust the possible limits. We prove the first of the two converses to their
+remark. Their numbered Conjecture~6.4 concerns \(\mathrm{GP}(q^d,d)\), where
+the extension degree varies with the index. Neither that problem for
+\(d>2\) nor the other converse concerning Peisert graphs is settled here.
+
+\begin{theorem}[Uniform approximation]\label{thm:uniform}
+For every positive integer \(K\) there is a \(Q(K)\) such that, whenever
+\(q\ge Q(K)\) and \(m\ge3\), the inequality
+\[
+                    \big|\,|S|/q-d^{-t}\,\big|\le 1/K
+\]
+holds for some integer \(t\ge0\) for each maximal clique \(S\), and
+for some maximal clique \(S\) for each integer \(t\ge0\).
+The same \(Q(K)\) works for all admissible indices and characteristics.
+\end{theorem}
+
+\begin{cor}[Martin--Yip converse]\label{cor:my}
+For fixed \(d\ge2\), the set of limits of \(x_q\in\mathcal S_{q,d}\)
+along sequences of
+odd prime powers \(q\to\infty\) with \(d\mid q+1\) is \(L_d\).
+\end{cor}
+\begin{proof}
+There are arbitrarily large primes in the class \(-1\bmod d\) by
+Dirichlet's theorem. For fixed \(d\) the restriction \(m\ge3\)
+eventually holds. The first assertion of Theorem~\ref{thm:uniform}
+puts every limit in the closed set \(L_d\). In the second assertion let
+\(K\) tend to infinity, choosing successively larger admissible orders.
+A fixed \(t\) gives \(d^{-t}\), and \(t=K\) gives zero.
+\end{proof}
+
+For \(d=2\) and odd \(q\ge5\), put \(\delta_q=q\bmod 4\).
+Our earlier work excludes maximal clique sizes strictly between
+\((q+\delta_q)/2\) and \(q\).\first{2}
+Our subsequent paper\first{3} proves the dyadic limit set and a
+structural result for dense cliques. The proof below includes that
+case. For higher indices a different difficulty
+arises even for a fixed \(d\). The binomial coefficients needed in
+interpolation can be very sparse, and the characteristic can be two.
+We use a multiple of the direction count \(m\) to find a low-degree
+curve, then return to \(m\) to restrict its components. For growing
+index we need a different estimate that permits exceptional subfields.
+
+\subsection{How little space can several eigenfunctions occupy?}
+
+In the ordinary Paley graph (\(d=2\), \(q\) odd), fix a sign
+\(\epsilon\in\{1,-1\}\) and the adjacency eigenvalue
+\((\epsilon q-1)/2\). All eigenfunctions below have complex values.
+Goryainov, Masley and Shalaginov\first{4} asked in Problem~2 for the
+eigenfunctions of minimum support. The known minimum is \(q+1\).
+Its geometry leads to two further questions. How far away is the
+next size? How much can the supports overlap if the eigenfunctions
+must be independent?
+
+\begin{theorem}[Support gap]\label{thm:gap}
+For each of the two signs and every prime \(p\ge5\), the two least
+distinct support sizes in the graph on \(p^2\) vertices are
+\(p+1\) and \(2p-2\).
+\end{theorem}
+
+To state the joint result, take \(q=p\) an odd prime, set
+\(P=E\cup\{\infty\}\), and let \(\chi\) be the quadratic character
+of \(E\), with \(\chi(0)=0\). The symmetric conference matrix \(C\)
+has entries \(\chi(x-y)\) for finite \(x,y\), ones between infinity
+and every finite point, and zero at \((\infty,\infty)\).
+Call an eigenvector for \(\epsilon p\) with exactly \(p+1\)
+nonzero entries, each \(1\) or \(-1\), a \emph{mode}.
+For a space \(V\) of functions put
+\(\supp V=\bigcup_{f\in V}\supp f\).
+
+\begin{theorem}[Joint support]\label{thm:joint}
+Fix \(k\ge1\). For all sufficiently large primes \(p\) depending
+only on \(k\), for either sign and \(1\le r\le k\), consider the
+\(r\)-dimensional subspaces \(V\) of the \(\epsilon p\)-eigenspace
+of \(C\) that are contained in no span of fewer than \(k\) modes.
+Then
+\begin{equation}\label{eq:joint}
+       \min_V|\supp V|=k(p+2-k)-(k-r)(k-r+1).
+\end{equation}
+An extremal space can be chosen to vanish at infinity.
+\end{theorem}
+
+\begin{cor}\label{cor:affine}
+For each fixed \(r\ge1\) and all sufficiently large primes \(p\),
+the minimum joint support of \(r\) independent eigenfunctions
+for either one of the two nonprincipal adjacency eigenvalues on
+\(E\) is \(r(p+2-r)\).
+\end{cor}
+
+The proof of the corollary is given with the theorem. The two
+parameters distinguish the dimension of a space from the number
+of elementary functions needed to contain it. At \(k=3\) the three
+minima in increasing order of \(r\) are \(3p-9,3p-5,3p-3\). At
+\(k=2,r=1\) the value is \(2p-2\). Theorem~\ref{thm:gap} gives the
+full prime range for the latter phenomenon. The diagonal \(k=r\) is
+the complex analogue of a generalized Hamming weight.\first{5}
+
+De Bruyn, Goryainov, Xie, Yan and Zullo\first{6} constructed bases of
+both affine eigenspaces consisting of minimum-support eigenfunctions.
+Here the issue is how few modes can span a space with small support,
+and how much cancellation that many modes allow.
+
+There is a useful comparison with codes on surfaces. For \(r=1\),
+\eqref{eq:joint} reads \(k(p+3-2k)\). The same polynomial occurs in
+Couvreur's bound\first{7} (Proposition 4.1(iii)) for the weight of a
+dual codeword. On a smooth quadric with hyperplane class \(H_0\),
+one has \(H_0^2=2\) and canonical class \(-2H_0\). With evaluation
+divisor \((p-1)H_0/2\) and a minimal reduced supporting curve of
+class \(kH_0\), his intersection bound, under its vanishing hypothesis,
+is \(2k((p-1)/2+2-k)\). There \(k\) measures a divisor class.
+Here it measures a span over \(\mathbb C\). Recovering this span
+from a modular relation is a central step in Section~\ref{j:section}.
+
+The link between the two questions is a counting problem over a
+subfield. For cliques we must count points passing several power
+tests. For joint supports we must separate portions of circles
+where different signed functions could cancel. We give one
+multiplicity argument for both tasks in Section~\ref{sec:count}.
+
+\section{Large cliques and exceptional subfields}\label{sec:stable}
+
+A clique determines at most \(m\) directions in the affine plane
+over \(F\), since \(H/F^\times\) has size \(m\). For \(q\) prime
+the direction bound of Sz\H onyi\first{8} and independently
+Blokhuis (see Theorem 4 of Fancsali, Sziklai and Tak\'ats\first{9})
+already bounds a noncollinear set of this kind by \(2m-3\).
+At size \(q\), Blokhuis\first{10} for squares and
+Sziklai\first{11} for general powers showed that only lines occur.
+For odd prime powers and \(m\ge3\), Goryainov, Shalaginov and Yip\first{12}
+give the bound \((m-1)^2\) for a nonmaximum maximal clique,
+with an improvement in certain cases (Theorem~6.1). Their
+Example~5.9 illustrates the obstruction to a general linear bound.
+We determine exactly when a second subfield can occur among
+normalized maximal cliques of size at least \(2m-2\).
+
+Call a set normalized if it contains \(0,1\). For distinct \(u,v\) in a clique \(S\), the map
+\(z\mapsto(z-u)/(v-u)\) normalizes \(S\) and preserves adjacency.
+
+\begin{theorem}[Subfield alternative]\label{thm:stable}
+Suppose \(m\ge3\). The normalized maximal cliques of size at least
+\(2m-2\) are \(F\) and the subfields \(\F_{b^2}\) with
+\begin{equation}\label{eq:exception}
+ b=p^j,\quad j\ge1,\quad q=b^{2h+1},\quad h\ge1,\quad
+ b+1\mid m,\quad 2m-2\le b^2 .
+\end{equation}
+For given \(q,d\) at most one \(b\) satisfies these conditions.
+\end{theorem}
+
+For instance \(q=b^3\), \(d=b^2-b+1\) gives \(m=b+1\),
+as in Example 5.9 of Goryainov, Shalaginov and Yip\refn{12} for odd \(b\).
+Here the exceptional clique has \(b^2\) points. The alternative
+is useful precisely because \(b^2\le q^{2/3}\), even when a bound
+linear in \(m\) fails.
+
+\subsection{A grid of pure powers}
+
+\begin{lemma}\label{lem:pure}
+Let two injective lists \(x_i,y_i\) in a field of characteristic
+\(p>0\) take the values \(0,1\) at the same two indices.
+Suppose \(N\) is their common length, \(a,b<N\) are positive,
+and
+\[
+            (x_i-x_j)^a=(y_i-y_j)^b\quad\text{for all }i,j.
+\]
+If \(N\ge a+b-1\), or if \(a=b\) and \(N\ge2a-2\), then either
+\(y_i=x_i^{p^u}\) for all \(i\), with \(p^u\le a\), or the
+reverse relation holds with \(p^u\le b\).
+\end{lemma}
+
+\begin{proof}
+First assume \(a,b\ge2\) and \(p\nmid ab\). Interpolate a polynomial
+\(G\) of bidegree at most \((a,b)\) by imposing
+\[
+ G(x_i,Y)=(y_i-Y)^b,\qquad G(X,y_j)=(X-x_j)^a .
+\]
+Indeed, the first prescriptions at \(a+1\) nodes imply all the
+second ones by evaluation on the grid, and these recover every
+first prescription. Both leading coefficients are constants,
+respectively \(1\) in \(X\) and \((-1)^b\) in \(Y\).
+
+We claim that \(G\mid G_XG_Y\). To interpolate the quotient prescribe
+\[
+ Z(x_i,Y)=b\,\frac{G_X(x_i,Y)}{Y-y_i},\qquad
+ Z(X,y_j)=a\,\frac{G_Y(X,y_j)}{X-x_j}.
+\]
+The numerators vanish at the indicated roots. Constancy of the leading
+coefficients gives degrees at most \(b-2,a-2\), respectively.
+Off the diagonal both values are \(G_XG_Y/G\). On the diagonal
+they are \(bG_{XY}\) and \(aG_{XY}\), so they agree for \(a=b\).
+If \(a\ne b\), fix \(i\) and interpolate the first prescriptions
+at \(a-1\) other vertical lines to predict the value at \(x_i\).
+At every \(y_j\) outside those indices the prediction agrees with
+the horizontal prescription by its degree in \(X\). Except possibly
+at \(j=i\), it thus agrees with the vertical one as well. This gives
+\(N-a\ge b-1\) agreements in degree \(b-2\), enough to force agreement
+at \(i\). Interpolation now gives a single \(Z\).
+
+The difference \(G_XG_Y-GZ\) vanishes on all the marked lines
+and has bidegree at most \((2a-2,2b-2)\). At least one bound is
+below \(N\), except possibly at \(N=2a-2=2b-2\).
+There the coefficient of \(Y^{2b-2}\) has \(X\)-degree at most
+\(a-1\), since the leading \(Y\)-coefficients of \(G\) and \(G_Y\)
+are constant. It vanishes at every \(x_i\), hence identically,
+proving the claim. Both derivatives are nonzero and neither is
+divisible by \(G\), so \(G\) splits into two nonconstant factors.
+
+Each factor has constant nonzero leading coefficients in both
+variables, hence positive degrees in both. A factor of bidegree
+\((a',b')\) restricts on every marked line to the corresponding
+pure power of exponent \(a'\) or \(b'\), times a constant independent
+of the line. The grid point with \(x_i=1,y_j=0\) equates the
+two multipliers when the powers are written as above. We have
+therefore reduced both exponents.
+
+To finish, among all identities for the original lists with powers
+\(p^s u\le a\) and \(p^t v\le b\), minimize \(u+v\).
+Absorbing factors of \(p\) makes \(u,v\) prime to \(p\).
+Use the lists \(x_i^{p^s},y_i^{p^t}\) with exponents \(u,v\).
+The size hypothesis persists, since any strict decrease at the
+equal-exponent boundary gives \(u+v\le N+1\). The splitting
+argument excludes \(u,v\ge2\). If \(u=1<v\), comparison with
+the nodes \(0,1\) makes \(Y^v-(Y-1)^v\) equal to \(1\) at \(N>v\)
+distinct values. This is impossible by differentiation at \(0\).
+The reversed case is identical. Cancelling common Frobenius powers
+when \(u=v=1\) proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stable}]
+In a clique, differences \(z\) satisfy \(z^m=(z^q)^m\).
+Apply Lemma~\ref{lem:pure} to the coordinates \(x,x^q\) with both
+exponents \(m\). Since conjugation is an involution, either outcome
+gives \(x^q=x^b\) on the clique for some \(b=p^j\le m\).
+If \(j=0\), maximality gives \(F\). Otherwise \(0<j<e\), and each
+point has prime Frobenius periods \(2j\) and \(e-j\). Their gcd
+must exceed \(j\), because there are more than \(m\ge p^j\)
+points. Thus the gcd is \(2j\), giving \(q=b^{2h+1}\) with \(h\ge1\).
+
+For each nonzero difference \(z\), the ratio \(z^q/z=z^{b-1}\)
+has order dividing both \(m\) and \(b+1\). If \(g=\gcd(m,b+1)<b+1\),
+then \(2g\le b+1\) and \(g<b\). Applying the lemma with exponents
+\(g,g\) gives \(x^q=x^{p^i}\) with \(p^i<b\), impossible on more
+than \(b\) roots of \(X^b-X^{p^i}\). Thus \(b+1\mid m\), and
+all of \(\F_{b^2}\) is a clique by the same difference test.
+Maximality gives equality.
+
+If \(b<c\) were two candidates, write \(m=(b+1)u=(c+1)v\).
+Then \(0<v<u<b\) by \eqref{eq:exception}, yet \(u\equiv v\bmod b\)
+because \(b\mid c\). Finally every listed exceptional field is
+maximal. Any maximal extension contains \(0,1\) and is on the list.
+It cannot be \(F\), since \(2j\nmid e\). Uniqueness leaves only
+the field itself. The size of \(F\) already proves its maximality.
+\end{proof}
+
+\section{Counting simultaneous power conditions}\label{sec:count}
+
+On a line the tests for adjacency to several exterior points become
+power conditions in one variable. Martin and Yip\refn{1}
+(Theorem~1.3) give the common-neighbor estimate in every
+characteristic, with error at most \((2s-1)\sqrt q\) for \(s\ge1\)
+tests. We give a multiplicity proof that also supplies the sign patterns
+used in Section~\ref{j:section}. It is a version of Stepanov's
+method.\first{13} A determinant allows us to impose all the conditions
+at once, including when \(d\) is composite.
+
+\begin{lemma}\label{lem:tests}
+Let \(f_1,\ldots,f_s\) be nonzero polynomials over an algebraic
+closure of \(F\). Each \(f_i\) must have a simple root at which
+no other \(f_j\) vanishes. For arbitrary polynomials \(A_i\), the
+number of \(x\in F\) with
+\[
+            f_i(x)\ne0,\qquad f_i(x)^m=A_i(x)\quad(1\le i\le s)
+\]
+is at most \(q/d^s+O(\sqrt q)\). The constant depends only on
+\(d,s\) and upper bounds for the degrees.
+\end{lemma}
+
+\begin{proof}
+Write \(L=\overline F\), \(g=\prod_i f_i\), \(n=\deg g\),
+\(D=d^s\), and \(Z_b=\prod_i f_i^{mb_i}\) for \(0\le b_i<d\).
+We first show that
+\begin{equation}\label{eq:testgrid}
+ X^{i+qj}Z_b(X),\qquad 0\le i<u,\quad 0\le j<v
+\end{equation}
+are linearly independent if \(D(u-1+n)<q\). Over \(L[X,Y]\)
+adjoin \(z_i\) subject to
+\[
+              z_i^d=f_i(X) f_i^{(q)}(Y),
+\]
+where \((q)\) acts on the coefficients. Monic division gives a
+free module with basis \(z^b\). Over \(L(X,Y)\) it is a field.
+Indeed, choose roots in a splitting field. Since \(p\nmid d\) and
+all \(d\)-th roots of unity are present, the Galois group acts on
+these monomials by characters. Equal characters would put the
+quotient of two monomials in \(L(X,Y)\). Taking its \(d\)-th
+power and comparing valuations at the distinguished root of each
+\(f_i(X)\) gives \(d\mid b_i-b'_i\) for all \(i\). Thus the
+characters are distinct. The monomials are independent, as one sees
+by applying an automorphism to a shortest relation and eliminating
+one term. This proves the field assertion.
+
+For a nonzero coefficient array in \eqref{eq:testgrid}, form
+\(\sum_b U_b(X,Y)z^b\) with the same coefficients on \(X^iY^jz^b\).
+Its multiplication determinant is nonzero, of \(X\)-degree at most
+\(D(u-1+n)\), since each exponent wraps past \(d-1\) at most once
+in each product. Substitution \(Y=X^q\) preserves nonvanishing
+because the \(X\)-degree is below \(q\). After substitution,
+\(z_i=f_i(X)^m\) solves the equations. If the combination in
+\eqref{eq:testgrid} vanished, evaluation on this solution would
+give a nonzero left null vector of the multiplication matrix.
+
+Choose a bound \(B\) on the degrees of \(\prod_i A_i^{b_i}\).
+Put \(t=Dh,\ v=h+1,\ u=h(v+tn+B)+1\), taking \(h\) a small
+positive constant times \(\sqrt q\), rounded down. For sufficiently
+large \(q\) the degree restriction holds and \(t\le q\).
+Write \(\partial^{[l]}\) for the coefficient of \(T^l\) after
+\(X\) is replaced by \(X+T\). For \(l<t\) the expressions
+\[
+ H_{bil}=g^l\,\partial^{[l]}(X^iZ_b)/Z_b
+\]
+are polynomials of degree at most \(i+ln\). Indeed at most \(l\)
+factors can receive a positive derivative order, and \(g^l\)
+supplies the lost factors. Impose on the coefficients \(c_{bij}\)
+the polynomial identities
+\[
+         \sum_{b,i,j}c_{bij}X^jH_{bil}\prod_\nu A_\nu^{b_\nu}=0
+         \qquad(0\le l<t).
+\]
+There are at most \(t(u+v+tn+B)<Duv\) scalar equations.
+A nonzero solution gives a nonzero polynomial in \eqref{eq:testgrid}.
+At any counted point, \(X^{qj}\) has value \(x^j\) and its positive
+derivatives below order \(q\) vanish. The identities give
+multiplicity at least \(t\) there. For \(R\) such points this gives
+\[
+             DhR\le u-1+qh+m(d-1)n,
+\]
+which proves the estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:patterns}
+For fixed \(d,s\) and \(v_1,\ldots,v_s\in E\setminus F\) in distinct
+conjugate pairs, the number of \(x\in F\) with \(x-v_i\in H\) for
+all \(i\) is \(q/d^s+O_{d,s}(\sqrt q)\).
+For \(q=p\) odd prime, take \(s\) polynomials of degree at most two
+over \(\F_p\) with the simple-root property of Lemma~\ref{lem:tests}.
+Any prescribed list of quadratic signs on their nonzero values is
+attained \(p/2^s+O_s(\sqrt p)\) times.
+\end{lemma}
+\begin{proof}
+Use
+\[
+ f_i=(X-v_i^q)(X-v_i)^{d-1},\qquad
+ A_i=\zeta_i(X-v_i^q)(X-v_i),\qquad \zeta_i^d=1.
+\]
+The root \(v_i^q\) is exclusive to \(f_i\). At a base-field point,
+\[
+ \frac{f_i(x)^m}{(x-v_i^q)(x-v_i)}
+   =\left(\frac{x-v_i^q}{x-v_i}\right)^m
+   =(x-v_i)^{(q^2-1)/d}.
+\]
+The \(d^s\) possible tuples partition \(F\). Subtracting the upper
+bounds for all other tuples gives the lower bound for any one of them.
+Take every \(\zeta_i=1\). For the second assertion use \(d=2\) and
+\(A_i=\pm f_i\) on the specified polynomials. Discarding at most
+\(2s\) roots leaves a partition into \(2^s\) sign classes. Apply the
+same subtraction.
+\end{proof}
+
+\section{Finding a line in a dense clique}\label{sec:incidence}
+
+Put \(m=(q+1)/d\). Each pair \(z,w\) in a clique satisfies
+\begin{equation}\label{eq:ipair}
+ (z-w)^m=(z^q-w^q)^m,
+\end{equation}
+since \(m(q-1)=(q^2-1)/d\). We use this identity twice. A
+well-chosen power of it places the points \((z,z^q)\) on a curve
+of low degree. The original identity forces any component with
+enough of these points to be the graph of a fractional linear map.
+
+\begin{prop}\label{prop:rich}
+Fix \(d\ge2\), \(0<\eta\le1\) and \(B>0\). For all sufficiently
+large \(q=p^e\) with \(d\mid q+1\), every clique \(S\) of size
+at least \(\eta q\) in \(\mathrm{GP}(q^2,d)\) admits a fractional
+linear map \(T\) over \(E\) with nonzero determinant such that
+\[
+ \bigl|\{z\in S:T(z)=z^q\}\bigr|>B\sqrt q .
+\]
+\end{prop}
+
+The interpolation at pairs and extraction at a pole follow the
+dyadic case,\refn{3} building on Cochrane's interpolation
+argument\first{14} and the clique gap proof.\refn{2} Two issues arise
+here. The binomial coefficients of \(m\) can be sparse, particularly
+in characteristic two. Also, the determinant used for squares needs
+a multiplier that distinguishes its two coordinates.
+
+\subsection{A relation on ordered pairs}
+
+Work over \(\Omega=\overline E\), write \(y_z=z^q\), and call
+\((z,y_z)\) a mark. Set
+\[
+ b=\lfloor d/2\rfloor,\qquad x=b/d,\qquad
+ g=bm=\lfloor xq\rfloor+1,\qquad D=g+h-1,
+\]
+where \(h=4\lceil2/\eta\rceil\).
+We have \(1/3\le x\le 1/2\), \(D<q\) and \(2D<h|S|\) for large
+\(q\). Let \(\partial^{[i]}P(X)=[U^i]P(X+U)\) and put
+\[
+   G=(T-Y)(T-Z),\quad G^g=\sum_r C_r(Y,Z)T^r,\quad
+   P_{zw}=(X-z)(X-w).
+\]
+Let \(I(n)\) be the set of nonnegative integers digitwise bounded
+by \(n\) in base \(p\). For \(1\le s\le q\), put
+\(I_i=I(\lfloor g/p^i\rfloor)\) and define
+\[
+ \Lambda=s^2+4s\sum_{i=0}^e\min\{s,p^i\}\,|I_i+I_i|.
+\]
+
+\begin{lemma}\label{lem:irank}
+The coefficients in \(X\) of all
+\(y_z^u y_w^v P_{zw}^{D}\), \(0\le u,v<s\), viewed as functions
+of \((z,w)\in S^2\), span a space of dimension at most
+\(h^2\Lambda\).
+\end{lemma}
+
+\begin{proof}
+For \(r>0\) and \(\ell=p^{\nu_p(r)}\), compare the coefficients
+of \(T^{r-\ell}\) in
+\[
+ G^\ell\partial^{[\ell]}G^g
+ =G^g\sum_{i=0}^{\ell}\binom gi\binom g{\ell-i}
+        (T-Y)^{\ell-i}(T-Z)^i .
+\]
+On the left \(C_r\) occurs with multiplier
+\((YZ)^\ell\binom r\ell\). All other terms on either side use
+earlier coefficients with multipliers of separate degrees at most
+\(\ell\). The binomial factor is nonzero by the base-\(p\) expansion
+\((1+T)^r=\prod_i(1+T^{p^i})^{r_i}\), where \(r_i\) are the digits
+of \(r\). Thus, in spanning \(Y^u Z^v C_r\), we may reduce every
+term with \(u,v\ge\ell\) to earlier indices by multiplying the
+recurrence by \(Y^{u-\ell}Z^{v-\ell}\). The remaining terms cost
+at most \(2s\min\{s,\ell\}\) dimensions per \(r\).
+Expanding the factors of \(G^g\) shows that \(C_r\ne0\) requires
+\(r\in I(g)+I(g)\). For \(\ell=p^i\) this puts \(r/\ell\)
+in \(I_i+I_i+\{0,1\}\), the final bit allowing for a carry.
+Since \(2g\le q+1<p^{e+1}\), summing gives \(\Lambda\)
+including the initial coefficient.
+
+Hasse derivatives of orders below \(h\) at all \(t\in S\) determine
+any polynomial of degree at most \(2D\), by the root count with
+multiplicity. Each such derivative of \(P_{zw}^D\) at \(t\) is
+\(P_{zw}(t)^g\) times a polynomial of separate degrees below \(h\)
+in \(z,w\). By \eqref{eq:ipair} this first factor equals
+\(G(y_t)^g\) evaluated at \(Y=y_z,\ Z=y_w\).
+Multiplication by the \(h^2\) possible monomials in \(z,w\) gives
+the asserted bound.
+\end{proof}
+
+\subsection{Counting usable derivatives}
+
+Let \(\mathcal R=\{0\le r<D:\binom Dr\ne0\text{ in }\Omega\}\),
+\(R=|\mathcal R|\), and \(N=hs\). We choose \(s\) and a width
+\(J\), both \(o(\sqrt q)\), with
+\begin{equation}\label{eq:igain}
+              R s^2>3h^2\Lambda .
+\end{equation}
+We will use one of the following two conditions.
+\begin{align}
+ J&=L+N,\quad L\text{ a power of }p,\quad
+                 D\bmod L\le L-N, \label{eq:ilong}\\
+ J&=2N,\quad N\le D\bmod p\le p-N . \label{eq:ishort}
+\end{align}
+The base-\(p\) digits of \(\lfloor xq\rfloor\) are the first \(e\)
+digits after the radix point of \(x\). Every fractional part
+\(\{p^i x\}\) belongs to \([1/d,1-1/d]\) since \(p\nmid d\).
+In particular, for \(L=p^i\le q\) the low block is
+\(\lfloor L\{p^{e-i}x\}\rfloor\). Thus the least power \(L\) of
+\(p\) at least \(d(N+h)\) gives \eqref{eq:ilong} whenever
+\(L\le q\). Also \(\Lambda\ll s(e+2)q\), since
+\(|I_i+I_i|\le2g/p^i+1\).
+
+\Hd{Large primes.}
+Suppose \(p\) exceeds a fixed cutoff depending on \(d,h\), at
+least \(d^{12}\) and \(2d(h+1)\). Each digit of
+\(\lfloor xq\rfloor\) plus one is at least \(p/d\), and adding
+\(h\) produces no carry. The same base-\(p\) expansion used above
+shows that \(R+1\) is the product of the digits of \(D\) each
+increased by one. Hence \(R\ge q/(2d^e)\).
+Take \(s=\lceil C_h(e+2)d^e\rceil\) with \(C_h\) large enough
+for \eqref{eq:igain}. For \(e\ge3\), we use \eqref{eq:ilong}
+since \(L+N\ll_{d,h}ps\ll_h(e+2)q^{1/3+1/12}=o(\sqrt q)\).
+For \(e\le2\), \(N\) is bounded and \(p\) tends to infinity,
+so the low digit gives \eqref{eq:ishort}.
+
+\Hd{Bounded primes.}
+Fix an admissible prime \(p\) below the cutoff. Choose \(a>0\)
+with \(p^a\equiv-1\pmod d\). The digits of \(x\) repeat in
+blocks of length \(2a\), with digits \(a\) places apart summing
+to \(p-1\). Indeed \(\{p^{i+a}x\}=1-\{p^i x\}\).
+Adding \(h\) changes only a bounded final block by the low-block
+bound. Take \(s=\lfloor\sqrt q/(e+1)\rfloor\), so
+\eqref{eq:ilong} gives \(J=o(\sqrt q)\).
+In a complete period each pair of complementary digits contributes
+\((i+1)(p-i)\ge p\) to the product. For odd \(p\) the first
+digit \(\lfloor px\rfloor\) lies strictly between \(0\) and
+\(p-1\), giving a strict gain. Thus \(R\gg q^{1/2+\delta}\)
+for some \(\delta>0\), and \eqref{eq:igain} follows.
+
+For \(p=2\) we only have \(R\gg\sqrt q\). We gain instead in
+\(\Lambda\). Each one-bit of \(\lfloor g/2^i\rfloor\) gives
+at most three possible contributions to a sum from \(I_i+I_i\).
+There are \((e-i)/2+O_d(1)\) such bits by complementarity and the
+bounded effect of adding one. Thus \(|I_i+I_i|\ll_d(q/2^i)^{4/5}\)
+since \(3^5<2^8\). Splitting the geometric sums
+at \(2^i=s\) gives
+\[
+ \Lambda\ll_d s^2+q^{4/5}s^{6/5}=o(Rs^2).
+\]
+This proves \eqref{eq:igain} uniformly, as only finitely many
+bounded primes occur.
+
+\subsection{Extracting an equation at a pole}
+
+\begin{lemma}\label{lem:icurve}
+Some nonzero polynomial over \(\Omega\) of bidegree at most
+\((J,s-1)\) vanishes on all the marks.
+\end{lemma}
+
+\begin{proof}
+There are polynomials \(A_{rv}(X,Y)\) of degrees below \(q,s\)
+respectively, not all zero, satisfying
+\begin{equation}\label{eq:irel}
+ \sum_{r\in\mathcal R,\ 0\le v<s}
+ A_{rv}(X,y_z)y_w^v\partial^{[r]}P_{zw}^{D}=0
+                  \qquad(z,w\in S).
+\end{equation}
+Indeed there are \(qRs^2\) unknowns. Each coefficient vector of
+the sum belongs to the space of Lemma~\ref{lem:irank}, since
+differentiation and shifts in \(X\) preserve that span. Thus
+\((q+2D)h^2\Lambda<qRs^2\) scalar conditions suffice.
+
+Suppose the lemma false. Set missing \(A_{rv}\) equal to zero
+and take \(t\) maximal with some \(A_{tv}\ne0\).
+Fix \(z\) and put \(U=X-z,\ W=X-w\) for \(w\ne z\).
+The columns \(W^{-j}y_w^v\) indexed by \(0\le j<J,\ 0\le v<s\)
+on \(w\in S\setminus\{z\}\) are independent modulo \(U^J\).
+Indeed, a dependence at \(U=0\), multiplied by \((z-w)^J\),
+would give a nonzero polynomial of the indicated bidegree
+vanishing even at the omitted mark. A nonzero maximal minor at
+\(U=0\) remains a unit modulo \(U^J\).
+Multiply \eqref{eq:irel} by \(U^t/P_{zw}^D\) and expand the
+derivative of \(U^DW^D\). With out-of-range binomial coefficients
+zero, this gives
+\[
+ \sum_{j=0}^t\sum_{v<s}
+ \binom Dj U^j W^{-j} y_w^v
+ \sum_{r=0}^t\binom D{r-j}U^{t-r} A_{rv}(X,y_z)=0.
+\]
+Fix \(v\), write \(B_r=U^{t-r}A_{rv}(X,y_z)\), and discard
+terms with \(j\ge J\) modulo \(U^J\). Independence and removal of
+\(U^j\) give
+\begin{equation}\label{eq:iband}
+ \sum_{r=0}^t\binom D{r-j}B_r=0\pmod{U^N}
+ \qquad(0\le j\le J-N,\ \tbinom Dj\ne0\text{ in }\Omega).
+\end{equation}
+Only \(t-N<r\le t\) can contribute.
+
+In \eqref{eq:ilong} choose \(j=t\bmod L\). Both \(j\) and
+\(t-j\) are digitwise bounded by \(D\), since \(t\in\mathcal R\).
+For earlier contributing indices either \(r<j\) or
+\((r-j)\bmod L=L-(t-r)>D\bmod L\). Only the term at \(t\)
+survives.
+
+In \eqref{eq:ishort} use rows \(0\le j\le l=\min(t,N-1)\).
+Starting with lower index \(a=t-l\) and upper argument \(D'=D\),
+eliminate the first index by
+\[
+ (r-a)\binom{D'+1}{r-j}
+ =(j-a)\binom{D'}{r-j}
+  +(D'+1+j-a)\binom{D'}{r-j-1}.
+\]
+This replaces \(B_r\) by \((r-a)B_r\), increases \(D'\) and
+\(a\) by one and drops the last row. After \(l\) steps,
+\(\binom{D+l}t l!B_t=0\bmod U^N\). The multiplier is a unit,
+since \(l<p\) and adding \(l\) causes no carry.
+
+In either case \(U^N\mid A_{tv}(X,y_z)\) for every \(z,v\).
+Choose \(v\) with \(A_{tv}\ne0\). Its specialization
+\(A_{tv}(X,X^q)\) is nonzero, since the blocks of \(q\)
+coefficients do not overlap. But \(X^q-y_z=(X-z)^q\), so this
+polynomial of degree below \(qs\) has at least \(N|S|>qs\)
+zeros with multiplicities.
+\end{proof}
+
+\subsection{An asymmetric moving determinant}
+
+We recall a useful intersection bound, including the case of
+singular marks. Suppose coprime plane polynomials of bidegrees
+\((a,b)\) and \((c,l)\) vanish at a finite set of points, the
+second to order at least \(j\) at each point. Then \(j\) times
+the number of points is at most \(al+bc\). Indeed, in the box of
+polynomials of separate degrees at most \(n\), the sum of the
+spaces of multiples of the two polynomials has codimension
+\(al+bc\) for large \(n\). This follows by subtracting the two
+shifted box dimensions from \((n+1)^2\) and adding the dimension
+for their product, which gives the intersection. On the other
+hand, at each point reduce modulo the first polynomial and the
+\(j\)-th power of the point ideal. This quotient has dimension
+at least \(\binom{j+1}2-\binom j2=j\), since the first polynomial
+vanishes there. By the Chinese remainder theorem the box maps
+onto the direct sum of these quotients for large \(n\), killing
+both spaces of multiples.
+
+Factor the equation from Lemma~\ref{lem:icurve} over \(\Omega\).
+For each irreducible factor of bidegree \((a,b)\), raise the
+coefficients to the \(q\)-th power and interchange variables.
+All its marks lie on the transformed curve too, since
+\(y_z^q=z\). Unless the two factors are associates, they share at
+most \(a^2+b^2\) marks. These contributions sum to at most
+\(J^2+(s-1)^2=o(q)\). The remaining components have bidegrees
+\((f,f)\) with \(\sum f\le s-1\). One of them therefore has
+\[
+              M>\max\{B,64d\} f\sqrt q
+\]
+marks, since otherwise these components also account for only
+\(o(q)\) marks.
+
+\begin{lemma}\label{lem:irigid}
+For such a component one has \(f=1\).
+\end{lemma}
+
+\begin{proof}
+Write \(\Phi=0\) for the irreducible equation. On a copy of this
+curve with coordinates \(u,v\), let \(V_i\) be the restrictions
+of polynomials of separate degrees at most \(i\). For \(i\ge f\)
+we have
+\[
+ L_i=\dim V_i=(i+1)^2-(i-f+1)^2=f(2i+2-f)
+\]
+by counting multiples of \(\Phi\).
+Take \(j=\lfloor\sqrt q\rfloor,\ k=2j\), so \(f\le j\).
+Evaluation at the \(M\) marks is injective on \(V_{d(k+1)}\)
+by the intersection bound, since \(M>2fd(k+1)\). This remains
+true after extending scalars.
+
+Let \((X,Y)\) be a generic point on a second, moving copy of the
+curve. Interchange coordinates on both copies if necessary to
+ensure that \(\Phi_v\ne0\), where the subscript denotes partial
+differentiation. This is possible since \(\Omega\) is perfect and
+\(\Phi\) is irreducible. Both \(q\)-power identities and
+\eqref{eq:ipair} are symmetric under that interchange. Put
+\[
+ A=X-u,\qquad D_1=Y-v,\qquad P=A^{q-m}D_1^{m-1}.
+\]
+At two distinct marks \(A^q=D_1\) and \(A^m=D_1^m\), so \(P=1\).
+
+We claim that over the moving function field there exist
+\(Z,U\in V_k\) after scalar extension, with \(Z\ne0\), such that
+\begin{equation}\label{eq:imove}
+             PZ=U\quad\text{at all indexing marks}.
+\end{equation}
+Consider the two blocks of columns evaluating \(P V_k\) and
+\(V_k\) at these marks in fixed bases. Each full-column minor is a
+polynomial in \(X,Y\) of separate degrees at most \(qL_k\).
+At a moving mark \((x_0,y_0)\), set \(A_0=x_0-u,\ D_0=y_0-v\).
+Choose the first basis to include a basis of
+\((A_0D_0)^j V_{k-j}\). Multiplication by this factor is injective,
+and the basis change scales the minor by a nonzero constant.
+
+For each such column arising from \(V\in V_{k-j}\), expand
+\(P(A_0D_0)^j V\) about the mark. In bidegree \((r,s')\)
+with \(r+s'<j\), the coefficient, up to the binomial factors, is
+\[
+ A_0^{q-m+j-r}D_0^{m-1+j-s'}V
+              =A_0^{j-r}D_0^{j-s'}V
+\]
+on the indexing marks. This holds at the matching mark too since
+both remaining exponents are positive. Each right side lies in
+\(V_k\). Subtracting these terms via the second block makes the
+column vanish to order at least \(j\). The minor thus vanishes to
+order at least \(jL_{k-j}\) at each moving mark. Since \(q\le4j^2\),
+\(L_k\le6fj\) and \(L_{k-j}\ge fj\),
+\[
+         MjL_{k-j}>2fqL_k .
+\]
+The intersection bound forces every such minor to vanish on the
+curve. This proves \eqref{eq:imove}, by injectivity of the second
+block.
+
+Raise \eqref{eq:imove} to the \(d\)-th power. At each indexing
+mark we have \(u^q=v,\ v^q=u\). The equalities
+\(d(q-m)+1=(d-1)q\) and \(d(m-1)+d-1=q\) give
+\begin{equation}\label{eq:itransfer}
+ (X-u)(Y-v)^{d-1} U^d=(X^q-v)^{d-1}(Y^q-u)Z^d .
+\end{equation}
+Both sides belong to \(V_{d(k+1)}\) over the moving field,
+so this is an identity on the whole indexing curve.
+
+Over an algebraic closure of the moving field,
+\(\Phi(X,v)\) has \(f\) distinct roots, since \(X\) is
+transcendental over \(\Omega\). Indeed, Gauss's lemma gives
+irreducibility over \(\Omega(X)\), and \(\Phi_v\ne0\) gives separability.
+At each such root \(v_0\), \(u-X\) is a local parameter
+on the indexing curve by the nonzero derivative. Neither
+\(Y^q-X\) nor \(X^q-v_0\) vanishes. Indeed
+\(\Phi(Y^q,Y)\) and \(\Phi(X,X^q)\) are nonzero, since both
+coordinates are transcendental and \(f<q\) makes the powers
+of distinct monomials distinct in each substitution.
+The indexing curve remains irreducible under scalar extension
+as \(\Omega\) is algebraically closed. Hence \(Z\) and, by
+\eqref{eq:itransfer}, \(U\) are nonzero functions on it.
+If \(v_0\ne Y\), the orders in \eqref{eq:itransfer} are
+\(1\bmod d\) on the left and \(0\bmod d\) on the right.
+Consequently all the roots equal \(Y\), forcing \(f=1\).
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:rich}]
+An irreducible equation of bidegree \((1,1)\) gives a fractional
+linear map of nonzero determinant, since a singular coefficient
+matrix would factor the equation. It is defined over \(E\) because
+three distinct marked pairs already determine it over that field.
+The chosen component contains more than \(B\sqrt q\) marks.
+\end{proof}
+
+\section{From one line to the full spectrum}\label{sec:conclude}
+
+\subsection{Why only a bounded number of tests survive}
+
+Fix \(d\ge2\) and \(\eta>0\). For any clique \(S\) with
+\(|S|\ge\eta q\), take a set of more than \(B\sqrt q\) vertices on
+the correspondence of Proposition~\ref{prop:rich}, with \(B\) to be
+chosen in terms of \(d\). Pick one of them, \(b\), and replace \(S\) by
+\[
+                 \{0\}\cup\{(z-b)^{-1}:z\in S\setminus\{b\}\}.
+\]
+All the new differences belong to \(H\) for distinct points, by
+subtraction of fractions and \(-1\in H\). This operation preserves
+maximality, since a larger clique containing zero could be inverted
+back. If \(T(z)=z^q\) and \(T(b)=b^q\), then
+\((T(z)-T(b))^{-1}\) is affine in \((z-b)^{-1}\). Thus the transformed
+points of the correspondence, apart from the pole, satisfy
+\(w^q=\alpha w+\beta\). Translating one of these points to zero
+and dividing by a difference of two of them puts them all in \(F\).
+Both operations preserve the graph. Write \(R\) for the number of
+points now in \(F\), so \(R>B\sqrt q-1\).
+
+Choose one representative \(v_i\) of each conjugate pair met by
+the remaining points, giving \(t\) representatives. Conjugates
+have the same neighbors on \(F\). If \(t>0\), let \(I_i(x)\)
+indicate \(x-v_i\in H\) for \(x\in F\). By
+Lemma~\ref{lem:patterns} for one and two tests, for some constant
+\(C_d\) we have
+\[
+ R t^2(1-1/d)^2
+ \le\sum_{x\in F}\left(\sum_{i=1}^t(I_i(x)-1/d)\right)^2
+ \le tq+C_dt^2\sqrt q.
+\]
+Indeed the main terms of each off-diagonal sum cancel and every
+diagonal sum is at most \(q\). Taking \(B>4C_d+8\) gives
+\(t=O_d(\sqrt q)\). There are at most \(2t\) points off the line,
+so \(R\ge\eta q-O_d(\sqrt q)\). Inserting this new lower bound
+into the same inequality gives \(t=O_{d,\eta}(1)\).
+
+Thus only boundedly many points are off the line. Now assume that
+\(S\) is maximal. Every common neighbor on \(F\) occurs, as all line
+points are mutually adjacent. A final use of Lemma~\ref{lem:patterns}
+now gives
+\begin{equation}\label{eq:level}
+                    |S|=q/d^t+O_{d,\eta}(\sqrt q).
+\end{equation}
+This holds also for \(t=0\), when the entire line occurs. The second
+use of the moment inequality bounds the number of
+tests \emph{before} we use a counting constant depending on that number.
+
+In the cubic example from the introduction, a density tending to
+\(1/6\) would stay bounded away from zero. Passing to a subsequence
+makes \(t\) constant in \eqref{eq:level}. The limit would then have to
+be \(3^{-t}\), ruling out \(1/6\).
+
+\subsection{Realization and uniformity}
+
+For a point \(x\) outside a line \(L\) of a Desarguesian net,
+Brouwer, Goryainov, Shalaginov and Yip\first{15} (Theorem~2.1) show
+that \(x\) together with its neighbors on \(L\) lies in a unique
+maximal clique.
+Here we need to keep an arbitrary fixed number of simultaneous
+tests when completing the clique.
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+First take \(d\ge2\) fixed. Given \(t\ge1\), choose \(t\) points on
+\(v+F\), \(v\notin F\), with no two conjugate. Each choice rules
+out at most two points, so this works for large \(q\), including
+even \(q\). The points are mutually adjacent. Adjoin all their
+common neighbors on \(F\) and extend to a maximal clique. If a new
+conjugate pair occurs outside \(F\), the common neighbors already
+included would satisfy \(t+1\) tests. This is impossible since the two counts differ by
+\(q(d-1)/d^{t+1}+O_{d,t}(\sqrt q)>0\) for large \(q\). The extension adds at most \(t\) conjugates. Thus
+each fixed level is attained up to an error tending to zero
+after division by \(q\), with \(F\) itself giving \(t=0\).
+
+Take \(T\) with \(d^{-T}<1/(2K)\) and realize levels \(0,\ldots,T\)
+to within \(1/(2K)\). The last witness works for all later levels.
+Conversely any density below \(1/K\) is within \(1/K\) of a
+sufficiently small positive level. For larger densities apply
+\eqref{eq:level} with \(\eta=1/K\). This proves both directions
+for every fixed index, recovering the dyadic theorem\refn{3} when
+\(d=2\).
+
+Take the largest of the cutoffs for \(2\le d\le4K\), increased
+to at least \(K^3\). For \(d>4K\) normalize any maximal clique.
+There are always at least two points, since every vertex has a
+neighbor. If the size is below \(2m-2\) then it is at most \(q/K\)
+by \(dm=q+1\). Otherwise Theorem~\ref{thm:stable} gives size \(q\)
+or size at most \(q^{2/3}\le q/K\).
+
+We still need a small maximal clique. Choose \(\omega\in E^\times\)
+of order \(m\ge3\), so \(\omega^q=\omega^{-1}\).
+For \(v=1/(1+\omega)\) we have \(v^q=1-v\),
+\(v^{q-1}=\omega\), and \((1-v)^{q-1}=\omega^{-1}\).
+Consequently \(0,1,v\) form a clique with \(v\notin F\).
+Every maximal extension is normalized and differs from \(F\),
+hence has density at most \(1/K\). This one witness works for
+all \(t\ge1\), since also \(d^{-t}<1/K\).
+The line gives the remaining level, completing the proof.
+\end{proof}
+
+The direction condition has a geometric purpose. With only one
+or two allowed directions, a noncollinear triangle is impossible.
+Every maximal clique is then a whole line, so the small witness in
+the last paragraph cannot exist.
+
+\section{The first two support sizes}\label{sec:gap}
+
+We now specialize to the ordinary Paley graph. Write \(q\) for an
+odd prime power and \(\chi\) for the quadratic character on \(E\).
+The minimum and examples attaining it were given by Goryainov,
+Kabanov, Shalaginov and Valyuzhenich.\first{16} The classification
+asked for in Problem~2\refn{4} can be recovered from the geometry
+of coherent sets of size \(q+1\) in the Paley two-graph. See
+Haemers,\first{17} Case~2, p.~119, and the maximum-clique
+theorem of Blokhuis.\refn{10} We include the argument to identify
+the signs that will be needed in the gap proof.
+
+\subsection{Signed circles}
+
+Set \(U=\{z\in E:z^{q+1}=1\}\) and
+\(\rho(z)=z^{(q+1)/2}\) on \(U\), identifying the field signs
+with \(1,-1\) in \(\mathbb C\).
+Write \(K_{xy}=\chi(x-y)\), so \(2A=J-I+K\).
+Regularity gives \(Kf=\epsilon qf\) on the eigenspace under
+consideration.
+
+\begin{prop}\label{prop:modes}
+The minimum support size for either sign is \(q+1\). Its
+eigenfunctions are precisely the functions
+\[
+ f(c+uz)=b\,\rho(z)\quad(z\in U),\qquad f=0\text{ elsewhere},
+ \qquad \rho(-u^{q-1})=\epsilon ,
+\]
+where \(c\in E,\ u\in E^\times,\ b\in\mathbb C^\times\).
+Each sign also admits a function of support size \(2q-2\).
+\end{prop}
+\begin{proof}
+At a point of maximum modulus, \(Kf=\epsilon qf\) gives
+\(q\le|\supp f|-1\). Equality forces constant modulus on
+\(S=\supp f\), and equality in the triangle inequality in each
+row gives \(f(x)=b\sigma_x\), with signs \(\sigma_x\) satisfying
+\(\chi(x-y)=\epsilon\sigma_x\sigma_y\) for distinct \(x,y\in S\).
+Fix \(t\in S\). Differences among the \(q\) reciprocals
+\(1/(x-t)\), \(x\in S\setminus\{t\}\), all have sign \(\epsilon\),
+the product of the three pairwise signs. After translation and
+division by one difference, they form a normalized maximum clique.
+This is \(F\) by Theorem~\ref{thm:stable} for \(q\ge5\), since an
+exceptional field has size below \(q\). At \(q=3\) only two
+directions are allowed, so the three points are collinear.
+
+Before normalization the reciprocals thus have the form \(v(F-w)\)
+with \(w\notin F\), since zero is missing. For \(a=1/(v(w^q-w))\),
+subtracting \(t+a\) from \(S\) gives \(-a\) and
+\(-a(x-w^q)/(x-w)\) for \(x\in F\). These give a full coset
+of \(U\). For distinct \(z,s\in U\) we have
+\[
+ (z-s)^{q-1}=-1/(zs),\qquad
+ \chi(u(z-s))=\rho(-u^{q-1})\rho(z)\rho(s).
+\]
+Taking products around a triple gives the required sign, and
+comparison with any one row determines the values up to scale.
+
+Conversely these values sum to zero. The displayed identity verifies
+the equation on the circle. Off it, at \(c+uB\), the character sum
+is a constant times the sum of \(\rho\) on
+\[
+        z(B-z)^{q-1}=\frac{B^qz-1}{B-z},\qquad z\in U .
+\]
+These elements lie in \(U\) and are distinct since \(B^{q+1}\ne1\).
+The sum is zero. Both signs occur since \(u\mapsto u^{q-1}\)
+maps onto \(U\).
+
+Two distinct circles meet in at most two points. Subtracting their
+norm equations for unequal centers expresses \(x^q\) as an affine
+function of \(x\) with nonzero slope, leaving a quadratic. Equal
+centers give disjoint or identical circles. For
+\(\zeta\in U\setminus\{1,-1\}\) the circles \(uU\) and
+\(u(1+\zeta)+uU\) therefore meet exactly at \(u,u\zeta\).
+Take their signed functions with \(b=1\). Subtracting
+\(\rho(-\zeta)\) times the second from the first cancels both
+common entries, leaving \(2(q+1)-4\) points.
+\end{proof}
+
+\subsection{A rank bound on conjugate coordinates}
+
+Write \(X(z)=z,\ Y(z)=z^q\) for \(z\in T\subset E\).
+Let \(V_{i,j}\subset E^T\) be the evaluation space of polynomials
+of bidegree at most \((i,j)\). A relation is a nonzero vector of
+weights annihilating this space under summation.
+
+\begin{lemma}\label{lem:rect}
+A relation on \(V_{n,n}\) has at least \(2n+2\) nonzero weights.
+If \(n\ge2\) and there are fewer than \(4n\), at least \(2n+2\)
+of their locations lie on a single nonzero equation
+\(a+bX+cY+dXY=0\).
+\end{lemma}
+\begin{proof}
+For a support of size at most \(2n+1\), isolate any point by
+partitioning the others into two groups of size at most \(n\).
+A product of \(X\)-differences on one group and \(Y\)-differences
+on the other separates the point.
+
+Restrict to a minimally dependent subset of the support and use
+the same letters for the restricted spaces. Let \(N\) be its size,
+\(W_i=V_{i,i}\), \(H_i=\dim W_i\), and \(h_i=H_i-H_{i-1}\).
+We have \(H_n=N-1\). All weights of a minimal relation are nonzero,
+so weighting the coordinate pairing by them gives a nondegenerate
+form for which \(W_1\) and \(W_{n-1}\) are orthogonal.
+If there is no bilinear equation, \(H_1=4\), hence \(h_n\ge3\).
+Put
+\[
+ b_i=\dim V_{i,i-1}-H_{i-1},\qquad a_i=h_i-b_i .
+\]
+Then \(b_{i+1}\le a_i\), since \(V_{i+1,i}=W_i+XW_i\),
+\(X V_{i-1,i}\subset W_i\), and conjugation interchanges the
+two rectangular ranks. Also \(b_i>0\) for \(1\le i\le n\).
+Otherwise \(W_{i-1}\) is stable under multiplication by \(X\)
+and contains every function by interpolation.
+
+If \(i\ge2\) and \(b_i=1\), we claim \(h_i\le2\). Write
+\(W=W_{i-1},\, U_1=W+XW,\, U_2=W+YW\).
+Both enlarge \(W\) by one dimension. If they coincide,
+\(W_i=U_1+YU_1\) adds at most one dimension to \(U_1\).
+Otherwise \(U_1\cap U_2=W\). Choose the least \(j<i\) with
+\(X^iY^j\notin W\). If \(j>0\), this monomial also lies in
+\(YW\), a contradiction. Hence \(U_1=W+E X^i\).
+As \(X^iY\in U_1\), we obtain \(W_i\subset U_1+U_2\),
+proving the claim.
+
+Starting at \(h_n\ge3\) gives \(b_n\ge2\), then
+\(a_{n-1}\ge2\). Continuing backwards gives \(h_i\ge4\)
+for \(2\le i<n\). This forces
+\(N=H_n+1\ge4+4(n-2)+3+1=4n\). Thus the minimal subset
+has a bilinear equation and, by the first assertion, has at least
+\(2n+2\) points.
+\end{proof}
+
+\subsection{Recovering the complex signs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Put \(q=p\), \(n=(p-1)/2\), and let a nonzero eigenfunction \(f\)
+have support \(S\) of size below \(4n\). Restrict the integer matrix
+\(K-\epsilon pI\) to the columns in \(S\). Append as rows the
+restrictions of all signed circle functions of opposite sign with
+\(b=1\), so all entries are integers.
+These annihilate \(f\) by symmetry of \(K\). All full column
+minors vanish over \(\mathbb C\), hence also modulo \(p\).
+There is a nonzero null vector \(w\) over \(E\), with support
+\(T\subseteq S\). The rank argument alone gives only this inclusion.
+
+By Euler's criterion the polynomial
+\[
+              \sum_{y\in T}w_y(X-y)^n(X^p-y^p)^n
+\]
+vanishes at every point of \(E\). Its degree is less than \(p^2\).
+The exponents \(i+pj\) with \(0\le i,j\le n\) are distinct and
+the binomial coefficients in row \(n\) are nonzero modulo \(p\).
+Thus \(w\) annihilates \(V_{n,n}\).
+Lemma~\ref{lem:rect} puts at least \(p+1\) points on a bilinear
+equation. Its \(XY\) coefficient is nonzero by the root bound.
+Normalize it to one, conjugate the equation and interchange \(X,Y\).
+The difference has degree at most \(p\) in \(X\) after \(Y=X^p\),
+so vanishes identically. Completing the norm gives
+\((X-c)^{p+1}=R\) with \(R\in\F_p^\times\).
+Thus \(T\) contains a full circle.
+
+Its signed function \(h\) with \(b=1\) reduces to a vector in the
+kernel of \(K\), since its eigenvalue is \(\pm p\). Subtract a
+multiple of this vector from \(w\) to cancel one entry on the circle.
+A nonzero remainder would still lie in the kernel of \(K\) and
+therefore contain a second circle by the same moment argument.
+Two distinct circles use at least \(2p\) points, more than \(|T|\).
+Hence \(w\) is proportional to the reduction of \(h\). If \(h\) had the wrong
+sign, its appended row would give \(\sum h_y^2=p+1=0\) in \(E\),
+which is impossible. Subtract a complex multiple of \(h\) from \(f\)
+to cancel a point. A nonzero remainder would yield another circle
+inside \(S\) missing that point. Two distinct circles use at least
+\(2p\) points, a contradiction. Proposition~\ref{prop:modes}
+now gives both extremal values.
+\end{proof}
+
+The prime assumption enters when extracting all the rectangular
+moments. A longer base-\(p\) expansion can give vanishing binomial
+coefficients. The construction at \(2q-2\) alone does not give
+a gap for general \(q\).
+
+\section{Joint support and the number of modes}\label{j:section}
+
+For a single eigenfunction the first gap isolates the scalar multiples
+of modes. For a subspace, even a short expansion of each basis
+vector might use a different list of modes. The key is to find one list
+from the union of the supports. We will see why the dimension of the
+subspace controls the cancellations on this list.
+
+Throughout this section \(k\) is fixed, \(p\) is a sufficiently large
+odd prime, \(E=\F_{p^2}\) and \(P=E\cup\{\infty\}\). Write
+\(\chi\) for the quadratic character of \(E\) and \(N,\operatorname{Tr}\)
+for norm and trace to \(\F_p\). Recall that a mode of sign \(\epsilon\)
+is a \(\{0,1,-1\}\)-valued eigenvector of the conference matrix \(C\)
+for \(\epsilon p\), with \(p+1\) nonzero entries.
+
+\subsection{Circles and reduction}
+
+Call the support of a mode of either sign a circle. Those missing infinity
+are exactly the norm circles \(N(x-c)=R\), \(R\in\F_p^\times\), by the
+minimum-support classification. An affine line \(L=c+v\F_p\) completed
+by infinity carries the mode equal to \(1\) on \(L\) and \(\chi(v)\)
+at infinity, of sign \(\chi(v)\). Indeed, from a point outside the
+line, the directions to its points run once through all directions
+except that of \(L\). The sum of the characters over the directions
+is zero. The rows on \(L\) and at infinity give the assertion directly.
+
+Translation preserves \(C\), and inversion preserves it up to signs.
+For the inversion \(\pi(x)=1/x\) exchanging zero and infinity put
+\(\lambda(x)=\chi(x)\) on \(E^\times\), with \(\lambda(0)=
+\lambda(\infty)=1\). Then
+\[
+ C_{\pi(x),\pi(y)}=\lambda(x)\lambda(y)C_{xy}.
+\]
+Thus \(f'(\pi(x))=\lambda(x)f(x)\) preserves each eigenspace and
+transports modes with their signs. In particular, when \(p\ge5\)
+a nonzero projective eigenvector of support below \(2p-2\) has a
+zero. Move that zero to infinity. The remaining vector has zero
+sum by the row at infinity, so Theorem~\ref{thm:gap} and
+Proposition~\ref{prop:modes} make it a scalar multiple of a mode.
+Conversely the affine example of size \(2p-2\) extends by zero.
+This explains the agreement at \(k=2,r=1\).
+
+Two distinct circles meet in at
+most two points. Move a common exterior point to infinity and subtract
+the two norm equations, obtaining either an inconsistent equation or
+a line, which meets a norm circle at most twice. In particular a circle
+through infinity is a completed line, by taking two of its finite points.
+
+For a complex eigenvector of sign \(\epsilon\), impose the eigenvector
+equations, its zero coordinates, and orthogonality to all modes of sign
+\(-\epsilon\). The last equations hold by symmetry of \(C\). This is a
+homogeneous integer system. Its rank cannot increase modulo \(p\), so
+a nonzero solution gives a nonzero word \(w:P\to E\)
+with support contained in the original support and
+\begin{equation}\label{j:reduced}
+ Cw=0,\qquad \sum_{x\in P}h(x)w(x)=0
+ \quad\text{for every mode \(h\) of sign \(-\epsilon\)}.
+\end{equation}
+The signed coordinate changes preserve both conditions. The first
+condition alone will force circles. The second will recover their sign.
+
+\subsection{A contact bound and a covering argument}
+
+We use the following elementary intersection rule. If \(G,D\in E[X,Y]\)
+are coprime of bidegrees \((u,v),(i,j)\), their resultant in \(Y\)
+is nonzero of degree at most \(uj+vi\) in \(X\), by the Sylvester
+determinant. Here \(G\) will be irreducible with \(v>0\). If both
+polynomials vanish modulo \(T^a\) along \(X=s+T,\ Y=y(T)\), the
+resultant has a zero of order at least \(a\) at \(s\), by its
+polynomial B\'ezout identity. We sum these orders at distinct \(s\).
+
+\begin{lemma}\label{j:contact}
+Suppose \(G\in E[X,Y]\) is irreducible of bidegree \((b,b)\),
+\(b\ge2\), \(2b+1\le p\). If \(n\) distinct marks \((s,s^p)\) lie
+on \(G=0\), then
+\[
+ 3n\le 2b(p+1)+12b^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Set \(A=G_X,\ B=G_Y,\ D=Y^p-X,\ H=X^p-Y\), and form
+\[
+ Q=B^2G_{XX}-2ABG_{XY}+A^2G_{YY},\qquad
+ W=2AB(AD+BH)-QDH .
+\]
+The derivatives \(A,B\) are nonzero and each vanishes at at most
+\(2b^2\) marks by the intersection rule. Assume \(n>4b^2\), since
+otherwise we are done. At a mark with \(B\ne0\) write
+\(X=s+T,\ Y=s^p+y(T)\) on the formal branch, with \(y(0)=0\).
+One solves \(G=0\) successively for the coefficients of \(y\), each
+with multiplier \(B(s,s^p)\). Differentiation gives \(A=-By'\) and
+\(Q=-B^3y''\). Modulo \(T^p\), the differences \(D,H\) are \(-T,-y\).
+Writing \(y=TV\) therefore gives
+\[
+ W\equiv B^3\bigl(2y'(y-Ty')+Ty\,y''\bigr)
+   =B^3T^3\bigl(VV''-2(V')^2\bigr)\pmod{T^p}.
+\]
+
+If \(G\mid W\), choose a mark with \(AB\ne0\). Then \(V(0)\ne0\)
+and \(Z=1/V\) satisfies \(Z''\equiv0\bmod T^{2b-2}\). Since \(2b<p\),
+the coefficients in degrees \(2,\ldots,2b-1\) vanish. Consequently
+\[
+ (Y-s^p)\bigl(Z(0)+Z'(0)(X-s)\bigr)-(X-s)
+\]
+has contact at least \(2b+1\) with this branch. Its bidegree is at most
+\((1,1)\), so the intersection rule gives a contradiction.
+Thus \(G\nmid W\). Each degree of \(W\) is at most \(p+1+3b\).
+Counting contact of order at least three at the marks with \(B\ne0\)
+gives \(3(n-2b^2)\le2b(p+1+3b)\).
+\end{proof}
+
+For the rest of this section set \(a=(k+1)(\lfloor\sqrt p\rfloor+1)\).
+In particular \(a=O_k(\sqrt p)\) and \(p>100(k+1)a\) for large \(p\).
+
+\begin{lemma}\label{j:rich}
+If \(Cw=0\) over \(E\)
+and \(|\supp w|\le(k+1)(p+1)\), each point in \(\supp w\) belongs to
+a circle containing at least \(p+1-6a\) points of \(\supp w\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(w\ne0\), move a zero to infinity and put \(T=\supp w\subset E\).
+At the marks \((x,x^p)\), \(x\in T\), the weights \(w(x)\)
+annihilate every polynomial of bidegree at most \((m,m)\),
+\(m=(p-1)/2\), by the rectangular moment equations. Indeed the finite
+rows give the zero polynomial
+\(\sum_{x\in T} w(x)(X-x)^m(X^p-x^p)^m\),
+as its degree is less than \(p^2\) and it vanishes throughout \(E\).
+The exponents \(i+pj\), \(0\le i,j\le m\), are distinct and the
+binomial coefficients nonzero.
+Define the cost of a polynomial as the sum of its two degrees.
+Choose a nonzero equation of least cost through the marks.
+Its cost is at most \(2a\) since \((a+1)^2>|T|\).
+Factor over \(E\). Every factor occurs once and has marks exclusive to
+it, since otherwise it could be dropped.
+
+Fix an irreducible factor \(G\) of bidegree \((u,v)\), cost \(d=u+v\).
+On its \(n\) exclusive marks, no nonzero equation of smaller cost can
+vanish, as it could replace \(G\). Multiplying the weights by the other
+factors leaves a relation with all \(n\) coefficients nonzero for the
+box of order \(R=m-2a\). Here \(R\ge2d\) for large \(p\).
+In particular \(n\ge R+2\) by univariate interpolation. Both
+\(u,v\) are positive, since a univariate factor cannot vanish
+at \(n>2a\) distinct values of either coordinate.
+Every evaluation space on these marks whose two degrees are at most
+\(\lfloor R/2\rfloor\) has dimension at most \(n/2\), since it is
+orthogonal to itself under the nondegenerate weighted pairing.
+
+Let \(j_0=\lfloor d/2\rfloor\). The box of bidegree
+\((j_0,d-1-j_0)\) evaluates injectively, so
+\(n\ge2(j_0+1)(d-j_0)>dj_0\). Whenever \(n>dj\), the intersection
+rule forces every equation in the \(j\)-by-\(j\) box to be a multiple
+of \(G\). For \(j_0\le j<\max(u,v)\) this gives
+\(n\ge2(j+1)^2>d(j+1)\). Hence
+\(n>d\max(u,v)\ge u^2+v^2\).
+The polynomial obtained by conjugating the coefficients of \(G\)
+and exchanging \(X,Y\) also vanishes at these \(n\) marks. The intersection
+rule forces the two polynomials to be associates. Thus \(u=v=b\).
+
+For \(b\le j\le\lfloor R/2\rfloor\), as long as \(n>2bj\),
+the rank of the square box is
+\((j+1)^2-(j+1-b)^2\), by counting the multiples of \(G\).
+Consequently
+\[
+ n\ge4b(j+1)-2b^2>2b(j+1).
+\]
+Induction up to the last index gives
+\(n\ge2b(R+1)-2b^2\ge b(p+1-6a)\).
+Since \(b\le a\) and \(p>30a\) for large \(p\), Lemma~\ref{j:contact}
+excludes \(b\ge2\).
+
+Finally an irreducible bilinear equation through these marks places
+them on a circle. Translate one mark to the origin with conjugate
+translations, then invert both coordinates and clear denominators.
+The constant term before inversion was zero, so the new equation
+is affine linear in \(x,x^p\). Its finite solutions form an affine
+subspace over \(\F_p\) with at least two points and at most \(p\)
+by the polynomial degree bound. Hence it is a line. The chosen mark goes
+to infinity. Taking a factor through any specified mark, even at an
+intersection, proves the assertion.
+\end{proof}
+
+\subsection{Recovering a common list}
+
+\begin{lemma}\label{j:avoid}
+Given an affine line \(L\) and \(s\le k\) distinct circles avoiding
+infinity,
+there is a direction of sign \(-\epsilon\) transverse to \(L\) in
+which more than \(6a\) parallel lines miss all \(s\) circles.
+\end{lemma}
+
+\begin{proof}
+Use the parallel lines \(\operatorname{Tr}(x/u)=t\), \(t\in\F_p\).
+Choose \(u\ne0\) so the kernel has sign \(-\epsilon\). This is
+possible since the kernel is \(u\) times the trace-zero line.
+Vary \(u\) at fixed norm, preserving \(\chi(u)\). There are \(p+1\)
+choices and each
+direction occurs at most twice, since two choices giving the same
+direction differ by a factor in \(\F_p^\times\) of norm one.
+The line misses \(N(x-c_i)=R_i\) exactly when
+\[
+ f_i(t)=\bigl(t-\operatorname{Tr}(c_i/u)\bigr)^2-4R_i/N(u)
+\]
+is a nonzero square in \(\F_p\). Indeed the two roots of the quadratic
+with prescribed trace and norm for \((x-c_i)/u\) must be conjugate.
+Distinct roots in \(\F_p\) fail this test.
+
+The \(f_i\) have simple roots. A common root would force
+\(\operatorname{Tr}((c_i-c_j)/u)\) to have one of at most four
+values, determined by the fixed norms and radii. For distinct centers,
+each value allows at most two choices of \(u\), since trace and norm
+determine an element up to conjugation. Equal centers have different
+radii and permit no common root. Avoid these exclusions and the
+direction of \(L\). Lemma~\ref{lem:patterns} then gives
+\(p/2^s+O_k(\sqrt p)>6a\) such lines, with the case \(s=0\) immediate.
+\end{proof}
+
+\begin{lemma}\label{j:lift}
+For a set \(S\subset P\) with \(|S|\le k(p+1)\), one list of at most
+\(k\) modes of sign \(\epsilon\) on distinct circles suffices to
+express every eigenvector of that sign supported in \(S\).
+The individual modes may be nonzero outside \(S\).
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal L\) consist of the circles missing at most \(6a+2k\)
+of their points from \(S\). There are at most \(k\) of them, since
+\(k+1\) would account for at least
+\[
+ (k+1)(p+1-6a-2k)-2\binom{k+1}{2}>k(p+1)
+\]
+points of \(S\). Put \(S'=S\cup\bigcup\mathcal L\), so that
+\(|S'|\le k(p+1)+k(6a+2k)\le(k+1)(p+1)\).
+If a word in the kernel of \(C\) over \(E\) is supported in \(S'\),
+each nonzero position is on a circle carrying at least \(p+1-6a\)
+nonzero positions by Lemma~\ref{j:rich}. Every such circle is in
+\(\mathcal L\), since any other circle meets \(\bigcup\mathcal L\)
+in at most \(2k\) points.
+
+We claim that a nonzero word \(w\) on \(S'\) satisfying
+\eqref{j:reduced} forces some circle in \(\mathcal L\) to carry
+a mode of sign \(\epsilon\), with \(w\) nonzero at every point
+private to that circle, meaning a point on no other listed circle.
+Indeed, choose a circle carrying at least \(p+1-6a\) nonzero
+positions. Move a private nonzero position to infinity. The circle
+is now \(L\cup\{\infty\}\) and the other circles are finite.
+On each line \(M\) of sign \(-\epsilon\), orthogonality to its
+completed line mode gives
+\(\sum_{x\in M}w(x)=\epsilon w(\infty)\).
+The parallels of Lemma~\ref{j:avoid} thus give more than \(6a\)
+distinct points of \(L\) with value \(\epsilon w(\infty)\).
+
+Subtract \(\epsilon w(\infty)\) times the completed line mode on
+\(L\), whatever its sign. The remainder still lies in the kernel
+modulo \(p\) and is supported on the listed circles. No private point
+of \(L\cup\{\infty\}\) can survive. Otherwise Lemma~\ref{j:rich}
+would put it on a circle carrying at least \(p+1-6a\) nonzero
+positions. Such a circle must be listed by the intersection bound,
+and the only candidate has too many zeros. Comparing at infinity now
+forces the sign of \(L\) to be \(\epsilon\), since \(p\) is odd.
+All its private points had nonzero values. Undoing the change of
+coordinates proves the claim.
+
+For each listed circle admitting sign \(\epsilon\), choose such a mode
+and a private point in \(S\). Given a complex eigenvector supported
+in \(S\), subtract multiples of these modes to kill all chosen
+coordinates simultaneously. A nonzero remainder would yield by
+\eqref{j:reduced} a nonzero word on \(S'\) still vanishing at these
+coordinates, contradicting the claim. The list depends only on
+\(S\) and the sign.
+\end{proof}
+
+\subsection{Counting cancellations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Write a basis of the subspace as the coordinates of
+\(F:P\to\mathbb C^r\). Its values span \(\mathbb C^r\).
+For the lower bound we may suppose \(|\supp F|\le k(p+1)\).
+By Lemma~\ref{j:lift} and the restriction on the number of modes,
+\[
+ F=\sum_{i=1}^k h_i a_i
+\]
+on distinct circles with \(a_i\ne0\). At \(x\) let \(n_x\) count the
+circles through \(x\), let \(s_x=\mathbf1_{\{F(x)\ne0\}}\), and let
+\(D_x\) count ordered pairs of distinct indices meeting there with
+\(a_i=\pm a_j\). Then
+\[
+ 2(n_x-s_x)\le n_x(n_x-1)+D_x .
+\]
+For \(n_x\ge3\) the first term suffices. A lone term cannot cancel,
+and a cancelling pair contributes twice to \(D_x\).
+
+Choose \(r\) of the \(a_i\) forming a basis. Each remaining vector
+agrees up to sign with at most one basis vector. Thus at most
+\((k-r)(k-r-1)+2(k-r)\) ordered pairs agree up to sign.
+Each pair meets at most twice, so summing gives
+\[
+ |\supp F|\ge k(p+1)-k(k-1)-(k-r)(k-r+1).
+\]
+
+For equality choose distinct \(b_1,\ldots,b_k\in\F_p\). By
+Lemma~\ref{lem:patterns} applied to \(X\) and the polynomials
+\(X+(b_i-b_j)^2\) for \(i\ne j\), taking each just once, there is a
+nonzero square \(w\in\F_p\) for which all \(w+(b_i-b_j)^2\), \(i\ne j\),
+are nonsquares.
+Choose \(v,u\in E^\times\) with \(\chi(v)=-\epsilon\) and \(N(u)=-w\).
+On the circles
+\[
+ 2vb_i+vuU,\qquad U=\{z:N(z)=1\},
+\]
+use the modes \(h_i(2vb_i+vuz)=\rho(z)=z^{(p+1)/2}\).
+Their sign is \((-1)^{(p+1)/2}\chi(vu)=\epsilon\), since
+\(\chi(u)=(-1)^{(p-1)/2}\).
+Circles \(i,j\) meet at the two points \(v(b_i+b_j\pm t)\), where
+\(t^2=w+(b_i-b_j)^2\) and \(t^p=-t\).
+At either point their norm-one coordinates \(z,z'\) satisfy
+\(vu(z-z')=2v(b_j-b_i)\). The chord identity gives
+\(\epsilon\rho(z)\rho(z')=\chi(2v(b_j-b_i))=-\epsilon\).
+Thus the two modes have opposite values at both crossings. In
+particular there are no triple crossings.
+
+Assign the first basis vector to \(k-r+1\) circles and a different
+remaining basis vector to each of the others. Private points witness
+rank \(r\). Every pair saves two positions relative to counting with
+multiplicity, and each pair in the first group saves two more.
+This attains the bound with \(F(\infty)=0\). Its support exceeds
+\((k-1)(p+1)\) for large \(p\), so fewer than \(k\) modes cannot
+generate it.
+
+When \(k=r\) the restriction on generators follows from dimension.
+The affine adjacency matrix satisfies \(2A=J-I+C|_{E\times E}\).
+The row at infinity gives zero sum for a conference eigenvector
+vanishing there. Conversely, an affine eigenvector with eigenvalue
+\((\epsilon p-1)/2\) has zero sum since this eigenvalue differs from
+the valency. Extension by zero therefore identifies the two spaces,
+and the affine minimum is \(r(p+2-r)\).
+\end{proof}
+
+The difference between the two support questions is already visible
+with two circles. In the construction for \(k=2\), their modes have
+opposite values at the two crossings. Their sum vanishes at both
+crossings and uses \(2p-2\) points. Keeping both modes as independent
+coordinates retains the crossings and uses \(2p\) points. The last
+term of \eqref{eq:joint} measures exactly how much cancellation a
+drop in dimension allows.
+
+\clearpage
+\section{Formal proofs}\label{sec:formal}
+The \href{https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/tree/8fba35f1934efc50ea5c46d4cb6153fec230e807}{Lean 4.36.0 project} includes the original
+Goldbach sources and three applications. The links below point to
+the original declarations or to the applications at fixed revisions.
+The pair (index, direction count) is \((d,m)\) here, \((a,d)\) in
+\texttt{PowerCliqueSpectrum} and \((m,d)\) in
+\texttt{GeneralizedPaleyStability}. The fixed-index proof includes
+\(d=2\). The final combination uses the earlier dyadic theorem there.
+In Section~\ref{sec:incidence} the formal width \(W\) denotes \(J\),
+with \(LW\le\lfloor\sqrt q\rfloor\) eventually for every fixed \(L\),
+and the chart may be taken over the algebraic closure. For the sign
+counts in Lemma~\ref{lem:patterns}, Lean uses the upper estimate
+and a threshold form of the lower estimate.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{\linewidth}{@{}p{.39\linewidth}@{\extracolsep{\fill}}p{.57\linewidth}@{}}
+\toprule
+Result & Lean proofs\\
+\midrule
+\ref{thm:uniform}\enspace Uniform approximation & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean\#L373-L410}{uniformity}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean\#L298-L339}{large index}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean\#L169-L185}{fixed index}\\
+\ref{cor:my}\enspace Martin--Yip converse & \href{https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/8fba35f1934efc50ea5c46d4cb6153fec230e807/QuadraticLimits.lean\#L60-L100}{limit set}, \href{https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/8fba35f1934efc50ea5c46d4cb6153fec230e807/QuadraticLimits.lean\#L34-L55}{cofinal orders}\\
+\ref{thm:gap}\enspace Support gap & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L2001-L2047}{gap}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L1327-L1376}{attainment}, \href{https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/8fba35f1934efc50ea5c46d4cb6153fec230e807/SecondSupport.lean\#L11-L65}{two sizes}\\
+\ref{thm:joint}\enspace Joint minimum & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean\#L487-L548}{hierarchy}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean\#L96-L139}{lower bound}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean\#L469-L484}{construction}\\
+\ref{cor:affine}\enspace Affine weights & \href{https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/8fba35f1934efc50ea5c46d4cb6153fec230e807/AffineWeights.lean\#L41-L81}{diagonal}, \href{https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/8fba35f1934efc50ea5c46d4cb6153fec230e807/AffineWeights.lean\#L9-L38}{restriction}\\
+\ref{thm:stable}\enspace Exceptional fields & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean\#L1202-L1279}{classification}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean\#L1052-L1091}{uniqueness}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean\#L925-L977}{field}\\
+\ref{lem:pure}\enspace Pure powers & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean\#L597-L651}{paired powers}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean\#L272-L362}{interpolation}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean\#L365-L388}{splitting}\\
+\ref{lem:tests}\enspace Power conditions & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Torus.lean\#L544-L587}{grid}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Torus.lean\#L721-L789}{auxiliary polynomial}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Torus.lean\#L848-L888}{bound}\\
+\ref{lem:patterns}\enspace Prescribed patterns & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Torus.lean\#L1108-L1171}{neighbors}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Patterns.lean\#L61-L136}{quadratic signs}\\
+\ref{prop:rich}\enspace Dense incidence & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean\#L56-L103}{incidence}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean\#L121-L159}{line chart}\\
+\ref{lem:irank}\enspace Rank estimate & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Interpolation.lean\#L25-L123}{span}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Interpolation.lean\#L138-L170}{marks}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f9c28ccd980e948512fae368988c79c3be4245ca/lean/Conjectures/ArxivProblems/PaleyDensitySpectrum.lean\#L356-L426}{Hermite data}\\
+\ref{lem:icurve}\enspace Interpolation & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Interpolation.lean\#L184-L282}{curve}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Interpolation.lean\#L613-L777}{binary digits}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Interpolation.lean\#L1214-L1280}{width}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f9c28ccd980e948512fae368988c79c3be4245ca/lean/Conjectures/ArxivProblems/PaleyDensitySpectrum.lean\#L766-L922}{pole}\\
+\ref{lem:irigid}\enspace Rigidity & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Rigidity.lean\#L339-L393}{relation}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Rigidity.lean\#L638-L677}{classification}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Rigidity.lean\#L690-L807}{budget}\\
+\S\ref{sec:conclude}\enspace Clique densities & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Geometry.lean\#L132-L247}{inversion}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Torus.lean\#L1257-L1316}{moment}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum/Geometry.lean\#L449-L530}{realization}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean\#L219-L266}{triangle}\\
+\ref{prop:modes}\enspace Minimum supports & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L1134-L1155}{adjacency}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L1245-L1273}{modes}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L1620-L1663}{ovals}\\
+\ref{lem:rect}\enspace Sparse relations & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L386-L453}{rectangle}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L567-L592}{sparsity}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L1898-L1993}{lifting}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean\#L1001-L1010}{circle}\\
+\S\ref{j:section}\enspace Projective model & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Projective.lean\#L98-L134}{reduction}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Projective.lean\#L213-L324}{charts}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Projective.lean\#L600-L660}{circles}\\
+\ref{j:contact}\enspace Contact bound & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Components.lean\#L455-L500}{contact}\\
+\ref{j:rich}\enspace Finding circles & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Components.lean\#L764-L808}{balance}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Components.lean\#L837-L899}{components}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Lifting.lean\#L116-L164}{rich circle}\\
+\ref{j:avoid}\enspace Avoidance & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Patterns.lean\#L334-L366}{projection}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Patterns.lean\#L435-L477}{ovals}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Patterns.lean\#L534-L591}{avoidance}\\
+\ref{j:lift}\enspace Lifting & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Lifting.lean\#L393-L516}{forcing}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Lifting.lean\#L530-L588}{remainder}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Lifting.lean\#L607-L682}{lifting}\\
+\S\ref{j:section}\enspace Sharpness & \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Counting.lean\#L138-L196}{twins}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights/Counting.lean\#L300-L365}{cancellation}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean\#L255-L346}{arrangement}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean\#L390-L402}{upper bound}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent Run \texttt{lake build} followed by
+\texttt{lake env lean Audit.lean}. The audit checks the transitive
+axiom dependencies of all project theorems. Only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} occur.
+
+\Hd{Acknowledgments.} I thank the members of \href{https://www.goldbach.tech/}{Our Goldbach Community} for making proof verification public.
+I thank Martin and Yip for the converse question and Goryainov, Masley and Shalaginov for Problem~2.
+
+\Hd{Use of AI.} AI systems were the primary tools for mathematical
+exploration, proof development, Lean formalization, literature searches,
+drafting and revision. The author takes responsibility for the paper.
+Lean verifies the formal statements only.
+
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begingroup\small
+\newcommand{\bibentry}[2]{\par\smallskip\noindent\hangindent=2.2em\makebox[2.2em][l]{\hypertarget{ref#1}{[#1]}}#2\par}
+\bibentry{1}{G. Martin and C. H. Yip, \href{https://doi.org/10.1090/proc/17035}{Distribution of power residues over shifted subfields and maximal cliques in generalized Paley graphs}, Proc. Amer. Math. Soc. \textbf{153} (2025), 109--124. See \href{https://personal.math.ubc.ca/~gerg/papers/downloads/DPRSSMCGPG.pdf\#page=15}{p.~123, final paragraph of Section 6}.}
+\bibentry{2}{Z. Li, \href{https://hexagonmath.org/2612.12340v1}{The clique gap in Paley graphs of square order}, Hexagon 2612.12340v1 (2026).}
+\bibentry{3}{Z. Li, \href{https://hexagonmath.org/2612.12551v1}{Dyadic limits for maximal cliques in Paley graphs}, Hexagon 2612.12551v1 (2026).}
+\bibentry{4}{S. Goryainov, A. Masley and L. Shalaginov, \href{https://doi.org/10.1016/j.disc.2022.112853}{On a correspondence between maximal cliques in Paley graphs of square order}, Discrete Math. \textbf{345} (2022), 112853. See \href{https://arxiv.org/pdf/2102.03822v3\#page=2}{Problem 2}.}
+\bibentry{5}{V. K. Wei, \href{https://doi.org/10.1109/18.133259}{Generalized Hamming weights for linear codes}, IEEE Trans. Inform. Theory \textbf{37} (1991), 1412--1418.}
+\bibentry{6}{B. De Bruyn, S. Goryainov, Y. Xie, W. Yan and F. Zullo, \href{https://arxiv.org/abs/2611.25727v2}{Fourier bases from optimal eigenfunctions of Paley graphs of square order}, arXiv:2611.25727v2 (2026).}
+\bibentry{7}{A. Couvreur, \href{https://doi.org/10.5802/jtnb.752}{Differential approach for the study of duals of algebraic-geometric codes on surfaces}, J. Th\'eor. Nombres Bordeaux \textbf{23} (2011), 95--120.}
+\bibentry{8}{T. Sz\H onyi, \href{https://doi.org/10.1016/S0012-365X(99)00097-7}{Around R\'edei's theorem}, Discrete Math. \textbf{208--209} (1999), 557--575.}
+\bibentry{9}{Sz. L. Fancsali, P. Sziklai and M. Tak\'ats, \href{https://arxiv.org/pdf/1407.5638\#page=4}{The number of directions determined by less than \(q\) points}, J. Algebraic Combin. \textbf{37} (2013), 27--37.}
+\bibentry{10}{A. Blokhuis, \href{https://doi.org/10.1016/1385-7258(84)90036-2}{On subsets of \(\mathrm{GF}(q^2)\) with square differences}, Indag. Math. (Proc.) \textbf{87} (1984), 369--372.}
+\bibentry{11}{P. Sziklai, \href{https://doi.org/10.1016/S0012-365X(99)00096-5}{On subsets of \(\mathrm{GF}(q^2)\) with \(d\)th power differences}, Discrete Math. \textbf{208--209} (1999), 547--555.}
+\bibentry{12}{S. Goryainov, L. Shalaginov and C. H. Yip, \href{https://doi.org/10.1016/j.ffa.2022.102150}{On eigenfunctions and maximal cliques of generalised Paley graphs of square order}, Finite Fields Appl. \textbf{87} (2023), 102150.}
+\bibentry{13}{S. A. Stepanov, \href{https://doi.org/10.1070/IM1969v003n05ABEH000834}{On the number of points of a hyperelliptic curve over a finite prime field}, Math. USSR-Izv. \textbf{3} (1969), 1103--1114.}
+\bibentry{14}{A. Cochrane, \href{https://arxiv.org/abs/2612.36673}{Breaking the square-root barrier for Paley cliques and bilinear character sums}, arXiv:2612.36673 (2026).}
+\bibentry{15}{A. E. Brouwer, S. Goryainov, L. Shalaginov and C. H. Yip, \href{https://doi.org/10.1007/s10623-026-01850-w}{Cliques in Paley graphs of square order and in Peisert graphs}, Des. Codes Cryptogr. \textbf{94} (2026), article 101.}
+\bibentry{16}{S. Goryainov, V. V. Kabanov, L. Shalaginov and A. Valyuzhenich, \href{https://doi.org/10.1016/j.ffa.2018.05.001}{On eigenfunctions and maximal cliques of Paley graphs of square order}, Finite Fields Appl. \textbf{52} (2018), 361--369.}
+\bibentry{17}{W. H. Haemers, \href{https://doi.org/10.1016/S0195-6698(13)80078-9}{Regular 2-graphs and extensions of partial geometries}, European J. Combin. \textbf{12} (1991), 115--123. See \href{https://pure.uvt.nl/ws/files/996845/REGULAR_.PDF\#page=5}{p.~119, Case~2}.}
+\endgroup
+\end{document}

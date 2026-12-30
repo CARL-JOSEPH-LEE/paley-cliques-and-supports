@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "引用本文请注明作者、篇名和所用版本。引用形式化证明时请一并注明提交哈希，首次公开的证明来源见 NOTICE。"
+type: software
+title: "Clique Densities and Eigenfunction Supports in Paley Graphs"
+authors:
+  - family-names: Li
+    given-names: Zhongshu
+    orcid: "https://orcid.org/0009-0000-8241-0182"
+repository-code: "https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports"
+license: Apache-2.0
+keywords:
+  - generalized Paley graphs
+  - maximal cliques
+  - finite fields
+  - joint support
+  - spectral graph theory
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Clique Densities and Eigenfunction Supports in Paley Graphs"
+  authors:
+    - family-names: Li
+      given-names: Zhongshu
+      orcid: "https://orcid.org/0009-0000-8241-0182"
+  year: 2026
+  url: "https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/main/manuscript/main.pdf"
