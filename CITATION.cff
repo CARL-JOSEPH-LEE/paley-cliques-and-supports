@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "引用本文请注明作者、篇名和所用版本。引用形式化证明时请一并注明提交哈希，首次公开的证明来源见 NOTICE。"
+message: "引用论文请注明作者、篇名和 Hexagon 预印本编号 2612.12694v1。引用形式化证明时请一并注明提交哈希，首次公开的证明来源见 NOTICE。"
 type: software
 title: "Clique Densities and Eigenfunction Supports in Paley Graphs"
 authors:
@@ -7,6 +7,8 @@ authors:
     given-names: Zhongshu
     orcid: "https://orcid.org/0009-0000-8241-0182"
 repository-code: "https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports"
+url: "https://hexagonmath.org/2612.12694v1"
+date-released: "2026-12-31"
 license: Apache-2.0
 keywords:
   - generalized Paley graphs
@@ -16,11 +18,16 @@ keywords:
   - spectral graph theory
   - Lean 4
 preferred-citation:
-  type: unpublished
+  type: report
   title: "Clique Densities and Eigenfunction Supports in Paley Graphs"
   authors:
     - family-names: Li
       given-names: Zhongshu
       orcid: "https://orcid.org/0009-0000-8241-0182"
   year: 2026
-  url: "https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/main/manuscript/main.pdf"
+  date-published: "2026-12-31"
+  institution:
+    name: "Hexagon"
+  number: "2612.12694v1"
+  url: "https://hexagonmath.org/2612.12694v1"
+  notes: "Hexagon preprint, version 1. Lean 4 proofs are available in the accompanying repository."

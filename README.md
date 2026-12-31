@@ -1,5 +1,7 @@
 # 为什么能有九分之一，却不能有六分之一？
 
+**Hexagon 英文预印本**　[Clique Densities and Eigenfunction Supports in Paley Graphs](https://hexagonmath.org/2612.12694v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.12694v1)
+
 在一个有 $q^2$ 个顶点的图里，两个不同顶点对应的有限域元素之差是立方元，就把它们连起来。设 $3\mid q+1$。最大的团有 $q$ 个点。一组两两相邻的顶点叫作团。如果再也添不进任何顶点，它就是**极大团**。它可以小得多。
 
 当 $q$ 越来越大，极大团能占最大团的多大比例？**可以趋近于三分之一、九分之一、二十七分之一，却不可能趋近于六分之一。** 把立方换成任意固定的 $d$ 次幂，其中 $d\ge2$。让 $q$ 沿满足 $d\mid q+1$ 的奇素数幂趋于无穷，所有可能的极限恰好是
@@ -10,7 +12,7 @@ $$
 
 李忠恕（Zhongshu Li） · [Our Goldbach 社区](https://www.goldbach.tech/)
 
-[阅读英文论文](manuscript/main.pdf) · [查看排版源文件](manuscript/main.tex) · [原问题第 123 页](https://personal.math.ubc.ca/~gerg/papers/downloads/DPRSSMCGPG.pdf#page=15) · [核对极限集证明](https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/8fba35f1934efc50ea5c46d4cb6153fec230e807/QuadraticLimits.lean#L60-L100) · [核对联合支撑公式](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean#L487-L548)
+[仓库版 PDF](manuscript/main.pdf) · [查看排版源文件](manuscript/main.tex) · [原问题第 123 页](https://personal.math.ubc.ca/~gerg/papers/downloads/DPRSSMCGPG.pdf#page=15) · [核对极限集证明](https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/blob/8fba35f1934efc50ea5c46d4cb6153fec230e807/QuadraticLimits.lean#L60-L100) · [核对联合支撑公式](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean#L487-L548)
 
 ## 原问题的难点在哪里？
 
@@ -100,8 +102,10 @@ lake env lean Audit.lean
 
 论文只有一个排版源文件。在仓库根目录运行 `tectonic manuscript/main.tex` 即可重新生成英文 PDF，也可使用 XeLaTeX 多次编译至交叉引用稳定。
 
-## 署名与许可
+## 引用、署名与许可
+
+论文于 2026 年 12 月 31 日在 Hexagon 公开。引用论文时请注明预印本编号 [2612.12694v1](https://hexagonmath.org/2612.12694v1)，可直接下载 [BibTeX 引文](https://hexagonmath.org/api/bibtex/2612.12694v1)。引用 Lean 证明时请同时注明所用的提交版本。
 
 作者为李忠恕。感谢 [Our Goldbach 社区](https://www.goldbach.tech/) 提供公开验证与存档基础设施。本工作主要借助人工智能进行数学探索、形式化、文献检索、撰写与修订。形式化验证覆盖所列数学命题，文献史与优先权判断需要独立核查。
 
-引用请参阅 [引用信息](CITATION.cff)。代码按 [Apache 2.0 许可证](LICENSE) 分发，原始证明来源和第三方许可见 [来源说明](NOTICE)。
+完整引用信息见 [CITATION.cff](CITATION.cff)。Hexagon 预印本采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。仓库代码按 [Apache 2.0 许可证](LICENSE) 分发，原始证明来源和第三方许可见 [来源说明](NOTICE)。
