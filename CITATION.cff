@@ -30,4 +30,5 @@ preferred-citation:
     name: "Hexagon"
   number: "2612.12694v1"
   url: "https://hexagonmath.org/2612.12694v1"
+  license: CC-BY-4.0
   notes: "Hexagon preprint, version 1. Lean 4 proofs are available in the accompanying repository."

@@ -1,6 +1,8 @@
 # 为什么能有九分之一，却不能有六分之一？
 
-**Hexagon 英文预印本**　[Clique Densities and Eigenfunction Supports in Paley Graphs](https://hexagonmath.org/2612.12694v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.12694v1)
+**Hexagon 英文预印本**　[Clique Densities and Eigenfunction Supports in Paley Graphs](https://hexagonmath.org/2612.12694v1)
+
+[Zhongshu Li](https://hexagonmath.org/users/user_abbd0e08-0f77-45cf-b74a-f015d55821b1) · 2612.12694v1 · [阅读 PDF（22 页）](https://hexagonmath.org/pdf/2612.12694v1) · [下载 LaTeX 源码](https://hexagonmath.org/src/2612.12694v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.12694v1) · [引用信息](CITATION.cff)
 
 在一个有 $q^2$ 个顶点的图里，两个不同顶点对应的有限域元素之差是立方元，就把它们连起来。设 $3\mid q+1$。最大的团有 $q$ 个点。一组两两相邻的顶点叫作团。如果再也添不进任何顶点，它就是**极大团**。它可以小得多。
 
@@ -102,9 +104,18 @@ lake env lean Audit.lean
 
 论文只有一个排版源文件。在仓库根目录运行 `tectonic manuscript/main.tex` 即可重新生成英文 PDF，也可使用 XeLaTeX 多次编译至交叉引用稳定。
 
+## Paley 系列
+
+| 篇次 | 研究问题 | 预印本 | 证明与复现 |
+| --- | --- | --- | --- |
+| 第一篇 | 超过临界大小的团为何能唯一补全为最大团？ | [间隙与唯一补全](https://hexagonmath.org/2612.12340v1) | [GitHub](https://github.com/CARL-JOSEPH-LEE/paley-clique-gap) |
+| 第二篇 | 极大团与最大团的大小之比为何不能趋近三分之一？ | [极大团的密度极限](https://hexagonmath.org/2612.12551v1) | [GitHub](https://github.com/CARL-JOSEPH-LEE/paley-density-spectrum) |
+| **第三篇（本文）** | 把平方换成更高次幂后，哪些比例可以出现？线性无关的特征函数的支撑并集最小有多大？ | [广义密度谱与联合支撑](https://hexagonmath.org/2612.12694v1) | 本仓库 |
+| 第四篇 | 为什么 $q\ge 25$ 时第二档恰有两个轨道？第三档有多大？ | [临界团分类与第三档大小](https://hexagonmath.org/2612.13525v1) | [GitHub](https://github.com/CARL-JOSEPH-LEE/paley-clique-orbits) |
+
 ## 引用、署名与许可
 
-论文于 2026 年 12 月 31 日在 Hexagon 公开。引用论文时请注明预印本编号 [2612.12694v1](https://hexagonmath.org/2612.12694v1)，可直接下载 [BibTeX 引文](https://hexagonmath.org/api/bibtex/2612.12694v1)。引用 Lean 证明时请同时注明所用的提交版本。
+论文于 2026 年 12 月 31 日在 Hexagon 公开。引用论文时请注明预印本编号 [2612.12694v1](https://hexagonmath.org/2612.12694v1)。引用 Lean 证明时请同时注明所用的提交版本。
 
 作者为李忠恕。感谢 [Our Goldbach 社区](https://www.goldbach.tech/) 提供公开验证与存档基础设施。本工作主要借助人工智能进行数学探索、形式化、文献检索、撰写与修订。形式化验证覆盖所列数学命题，文献史与优先权判断需要独立核查。
 
