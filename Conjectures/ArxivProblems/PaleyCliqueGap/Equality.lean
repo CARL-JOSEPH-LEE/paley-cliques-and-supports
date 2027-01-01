@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.Density
-import Conjectures.ArxivProblems.PaleyCliqueGap.Rows
-import Conjectures.ArxivProblems.PaleyCliqueGap.Correspondence
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Density
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Rows
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Correspondence
+
+@[expose] public section
 
 /-!
 # Extending an affine correspondence on a strict majority

@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PowerDifferenceRigidity
-import Conjectures.ArxivProblems.PaleyCliqueGap.Charts
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PowerDifferenceRigidity
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Charts
+
+@[expose] public section
 
 /-!
 # A spectral window for power-preserving maps

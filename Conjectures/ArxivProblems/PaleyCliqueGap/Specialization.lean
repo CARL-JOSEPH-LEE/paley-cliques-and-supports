@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.DigitPairs
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.DigitPairs
+
+@[expose] public section
 
 /-! Homogeneous substitution for a rational map. Both top coefficients
     and residue classes have elementary substitution formulas. -/

@@ -1,0 +1,135 @@
+version: v0.4
+project:
+  name: Clique Densities and Eigenfunction Supports in Paley Graphs
+  description: For each fixed index a ≥ 2 and odd prime powers q with a dividing q+1, the limiting maximal
+    clique densities over fields of order q² are 0 and the powers a⁻ᵗ. We also compare a finite stability
+    theorem, the first two single-support sizes for both Paley signs in prime-square order, and the sharp
+    joint weight for subspaces with a prescribed lower bound on the number of basic generators.
+  authors:
+  - Zhongshu Li
+  license: Apache-2.0
+  responsible_maintainers:
+  - Zhongshu Li
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05C69
+  - 05C50
+sources:
+- title: Clique Densities and Eigenfunction Supports in Paley Graphs
+  authors:
+  - Zhongshu Li
+  id: https://hexagonmath.org/2612.12694v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+  note: Versioned preprint presenting this result. Parts of the formal development preceded the preprint.
+- title: Martin and Yip, separate question after Conjecture 6.4
+  id: https://doi.org/10.1090/proc/17035
+  relationship: background
+  note: Square-order power cliques.
+- title: Goryainov, Masley and Shalaginov, Problem 2
+  id: https://arxiv.org/abs/2102.03822v3
+  relationship: background
+  note: Minimum supports motivate the second support question.
+- title: Zhongshu Li, Dyadic Limits for Maximal Cliques in Paley Graphs
+  id: https://hexagonmath.org/2612.12551v1
+  relationship: background
+  note: Index two precursor. The extension to general index and the support theorems distinguish this
+    result.
+related_formalizations:
+- id: https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/tree/6c15be61173c93bcf60b63e10662ebb2e9808b21
+  relationship: adapts
+  note: The paper repository at its pre-migration revision. This branch uses Lean modules and supplies
+    the independent comparison interface.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/05ee2af3cb8b74c370f586baff529b19959af6de/lean/Conjectures/ArxivProblems/PowerDifferenceRigidity.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f9c28ccd980e948512fae368988c79c3be4245ca/lean/Conjectures/ArxivProblems/PaleyDensitySpectrum.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/80052c0a4038500b0136f37ac04a6091349441b3/lean/Conjectures/ArxivProblems/GeneralizedPaleyStability.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/1c68f73f58e3b01f9bc1f00074676a7c204e560d/lean/Conjectures/ArxivProblems/PowerCliqueSpectrum.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/81da0d00df19b25258a491ef28a082b3b08c6a15/lean/Conjectures/ArxivProblems/PaleySupportGap.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cc2d0241c2d7eacb94f79bf6528605d9edfe621f/lean/Conjectures/ArxivProblems/PaleyJointWeights.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+status:
+  scope: The field degree for the density statement is two, independently of the index. This does not
+    assert the full varying-extension-degree conjecture. The stability equivalence is normalized at 0
+    and 1. The second support value 2p−2 assumes p prime and at least five. The joint theorem is eventual
+    in the odd prime p at fixed k. It uses the projective conference matrix on Option E with none as infinity.
+    H imposes eigenvalue, full rank and the lower bound k on elementary generators. The minimum is attained
+    with a zero at infinity. Related prior geometric minimum-support classifications are discussed in
+    the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: Codex and Lean 4
+    tool_setup: AI-assisted research, Lean implementation, revision, statement transcription and compilation
+      checks using Mathlib.
+    prompting_notes: Develop and check the mathematical argument, then align each public statement with
+      the pinned source.
+  notes: The author directed the project. OpenAI Codex contributed substantially to mathematical research,
+    formal proofs, manuscript preparation and review. Exact model versions and costs across sessions were
+    not tracked here.
+fidelity:
+  divergences: The field degree for the density statement is two, independently of the index. This does
+    not assert the full varying-extension-degree conjecture. The stability equivalence is normalized at
+    0 and 1. The second support value 2p−2 assumes p prime and at least five. The joint theorem is eventual
+    in the odd prime p at fixed k. It uses the projective conference matrix on Option E with none as infinity.
+    H imposes eigenvalue, full rank and the lower bound k on elementary generators. The minimum is attained
+    with a zero at infinity. Related prior geometric minimum-support classifications are discussed in
+    the paper.
+review:
+  status: self-assessed
+  notes: Checked against the linked Lean statements and the preprint with AI assistance. No independent
+    human certification of the full correspondence is claimed.
+alignment:
+  namespace: Registry
+  statements:
+  - source: Square-order density theorem
+    lean: Registry.power_spectrum
+    module: Solution
+    status: proved
+    note: For each fixed index, clique sizes normalized by the subfield order have a discrete family of
+      nonzero limits.
+  - source: Finite stability theorem
+    lean: Registry.large_cliques
+    module: Solution
+    status: proved
+    note: Above the stated size threshold, a normalized maximal power clique is the subfield or the exceptional
+      subfield specified by the unique possible index in I. Here d counts the allowed directions and m
+      is the power exponent.
+  - source: Second support theorem
+    lean: Registry.second_support
+    module: Solution
+    status: proved
+    note: The two smallest distinct nonzero support sizes in either affine eigenspace at prime-square
+      order are p+1 and 2p−2.
+  - source: Joint support theorem
+    lean: Registry.joint_weights
+    module: Solution
+    status: proved
+    note: For sufficiently large odd primes the least joint support at fixed generator threshold k and
+      dimension r is k(p+2−k) − (k−r)(k−r+1). C is the conference matrix, M describes the basic signed
+      modes and W counts nonzero rows.
+acknowledgements: Our Goldbach Community, the Lean and Mathlib contributors, and the authors and contributors
+  credited in the paper and NOTICE.

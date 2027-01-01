@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyJointWeights
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyJointWeights
+
+@[expose] public section
 
 namespace JointApplication
 

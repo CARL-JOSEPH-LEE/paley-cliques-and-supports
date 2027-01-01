@@ -1,8 +1,13 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.Marked
-import Conjectures.ArxivProblems.PaleyCliqueGap.CompositePower
-import Conjectures.ArxivProblems.PaleyCliqueGap.Prime
-import Conjectures.ArxivProblems.PaleyCliqueGap.Small
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Marked
+public import Conjectures.ArxivProblems.PaleyCliqueGap.CompositePower
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Prime
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Small
+
+@[expose] public section
 
 namespace SquareFields
 

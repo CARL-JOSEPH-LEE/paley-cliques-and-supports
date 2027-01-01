@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyDensitySpectrum
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyDensitySpectrum
+
+@[expose] public section
 
 /-!
 # Fractional linear concentration with asymmetric contacts

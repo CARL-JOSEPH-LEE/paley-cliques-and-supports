@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.Caps
-import Conjectures.ArxivProblems.PaleyCliqueGap.Correspondence
-import Conjectures.ArxivProblems.PaleyCliqueGap.Specialization
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Caps
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Correspondence
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Specialization
+
+@[expose] public section
 
 /-!
 # Normalizing a signed chart at a marked pole

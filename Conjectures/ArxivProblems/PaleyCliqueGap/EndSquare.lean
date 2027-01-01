@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.Reduction
-import Conjectures.ArxivProblems.PaleyCliqueGap.SquarePower
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Reduction
+public import Conjectures.ArxivProblems.PaleyCliqueGap.SquarePower
+
+@[expose] public section
 
 namespace SquareFields
 

@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.SquareRank
-import Conjectures.ArxivProblems.PaleyCliqueGap.ComponentRates
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.SquareRank
+public import Conjectures.ArxivProblems.PaleyCliqueGap.ComponentRates
+
+@[expose] public section
 
 /-! Clearing the denominator on an irreducible component linear in X. -/
 

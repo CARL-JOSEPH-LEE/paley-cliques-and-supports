@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyJointWeights.Components
-import Conjectures.ArxivProblems.PaleyJointWeights.Patterns
-import Conjectures.ArxivProblems.PaleyJointWeights.Counting
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyJointWeights.Components
+public import Conjectures.ArxivProblems.PaleyJointWeights.Patterns
+public import Conjectures.ArxivProblems.PaleyJointWeights.Counting
+
+@[expose] public section
 
 /-!
 # Recovering the common modes by pivots

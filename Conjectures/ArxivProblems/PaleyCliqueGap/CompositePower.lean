@@ -1,8 +1,13 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.ComponentRates
-import Conjectures.ArxivProblems.PaleyCliqueGap.SignedCurve
-import Conjectures.ArxivProblems.PaleyCliqueGap.Pencil
-import Conjectures.ArxivProblems.PaleyCliqueGap.Kernels
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.ComponentRates
+public import Conjectures.ArxivProblems.PaleyCliqueGap.SignedCurve
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Pencil
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Kernels
+
+@[expose] public section
 
 /-! Closing the last pencil. The signed input comes from the projective
 chart. All counts here are on the finite index type of marked points. -/

@@ -1,9 +1,14 @@
-import Mathlib
-import Conjectures.ArxivProblems.PowerCliqueSpectrum.Interpolation
-import Conjectures.ArxivProblems.PowerCliqueSpectrum.Rigidity
-import Conjectures.ArxivProblems.PowerCliqueSpectrum.Geometry
-import Conjectures.ArxivProblems.PaleyDensitySpectrum
-import Conjectures.ArxivProblems.GeneralizedPaleyStability
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PowerCliqueSpectrum.Interpolation
+public import Conjectures.ArxivProblems.PowerCliqueSpectrum.Rigidity
+public import Conjectures.ArxivProblems.PowerCliqueSpectrum.Geometry
+public import Conjectures.ArxivProblems.PaleyDensitySpectrum
+public import Conjectures.ArxivProblems.GeneralizedPaleyStability
+
+@[expose] public section
 
 /-!
 # Uniform spectra of maximal cliques in quadratic extensions

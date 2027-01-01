@@ -1,6 +1,60 @@
-import QuadraticLimits
-import SecondSupport
-import AffineWeights
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+import Lean
+import all AffineWeights
+import all Conjectures.ArxivProblems.GeneralizedPaleyStability
+import all Conjectures.ArxivProblems.PaleyCliqueGap
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Caps
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Charts
+import all Conjectures.ArxivProblems.PaleyCliqueGap.ComponentRates
+import all Conjectures.ArxivProblems.PaleyCliqueGap.CompositePower
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Correspondence
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Cube125
+import all Conjectures.ArxivProblems.PaleyCliqueGap.CubicCosts
+import all Conjectures.ArxivProblems.PaleyCliqueGap.CubicGraphs
+import all Conjectures.ArxivProblems.PaleyCliqueGap.CubicInputs
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Cyclic
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Density
+import all Conjectures.ArxivProblems.PaleyCliqueGap.DigitPairs
+import all Conjectures.ArxivProblems.PaleyCliqueGap.DigitShifts
+import all Conjectures.ArxivProblems.PaleyCliqueGap.EarlyRanks
+import all Conjectures.ArxivProblems.PaleyCliqueGap.EndCube
+import all Conjectures.ArxivProblems.PaleyCliqueGap.EndSquare
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Equality
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Intersections
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Kernels
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Marked
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Norm
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Pencil
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Prime
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Quartic
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Reduction
+import all Conjectures.ArxivProblems.PaleyCliqueGap.RowSpaces
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Rows
+import all Conjectures.ArxivProblems.PaleyCliqueGap.SignedCurve
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Small
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Specialization
+import all Conjectures.ArxivProblems.PaleyCliqueGap.SquareGraphs
+import all Conjectures.ArxivProblems.PaleyCliqueGap.SquarePower
+import all Conjectures.ArxivProblems.PaleyCliqueGap.SquareRank
+import all Conjectures.ArxivProblems.PaleyCliqueGap.Window
+import all Conjectures.ArxivProblems.PaleyDensitySpectrum
+import all Conjectures.ArxivProblems.PaleyJointWeights
+import all Conjectures.ArxivProblems.PaleyJointWeights.Components
+import all Conjectures.ArxivProblems.PaleyJointWeights.Counting
+import all Conjectures.ArxivProblems.PaleyJointWeights.Lifting
+import all Conjectures.ArxivProblems.PaleyJointWeights.Patterns
+import all Conjectures.ArxivProblems.PaleyJointWeights.Projective
+import all Conjectures.ArxivProblems.PaleySupportGap
+import all Conjectures.ArxivProblems.PowerCliqueSpectrum
+import all Conjectures.ArxivProblems.PowerCliqueSpectrum.Geometry
+import all Conjectures.ArxivProblems.PowerCliqueSpectrum.Interpolation
+import all Conjectures.ArxivProblems.PowerCliqueSpectrum.Rigidity
+import all Conjectures.ArxivProblems.PowerCliqueSpectrum.Torus
+import all Conjectures.ArxivProblems.PowerDifferenceRigidity
+import all QuadraticLimits
+import all SecondSupport
 
 /-!
 Run with `lake env lean Audit.lean` after `lake build`.

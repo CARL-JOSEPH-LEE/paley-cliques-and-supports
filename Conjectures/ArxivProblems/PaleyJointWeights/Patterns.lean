@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyJointWeights.Projective
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyJointWeights.Projective
+
+@[expose] public section
 
 /-!
 # Simultaneous omissions by parallel affine lines

@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.GeneralizedPaleyStability
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.GeneralizedPaleyStability
+
+@[expose] public section
 
 /-!
 # Minimum and second support in square-order Paley graphs

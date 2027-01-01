@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.Equality
-import Conjectures.ArxivProblems.PaleyCliqueGap.Norm
-import Conjectures.ArxivProblems.PaleyCliqueGap.Window
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Equality
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Norm
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Window
+
+@[expose] public section
 
 noncomputable section
 namespace PaleyLarge

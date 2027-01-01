@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleySupportGap
-import Conjectures.ArxivProblems.PowerCliqueSpectrum
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleySupportGap
+public import Conjectures.ArxivProblems.PowerCliqueSpectrum
+
+@[expose] public section
 
 /-!
 # Conference eigenvectors, changes of chart and circle geometry

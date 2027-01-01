@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.EndSquare
-import Conjectures.ArxivProblems.PaleyCliqueGap.EndCube
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.EndSquare
+public import Conjectures.ArxivProblems.PaleyCliqueGap.EndCube
+
+@[expose] public section
 
 /-!
 # The Paley clique gap for every odd prime power

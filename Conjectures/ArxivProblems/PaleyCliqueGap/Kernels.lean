@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.DigitShifts
-import Conjectures.ArxivProblems.PaleyCliqueGap.Specialization
-import Conjectures.ArxivProblems.PaleyCliqueGap.Norm
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.DigitShifts
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Specialization
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Norm
+
+@[expose] public section
 
 noncomputable section
 
@@ -340,7 +345,7 @@ section Kernel
 
 variable {t p H a : ℕ} {h : Fin t → K[X][Y]}
 
-private def weight (K : Type*) [Field K] {t : ℕ} (j : Fin t) : K :=
+def weight (K : Type*) [Field K] {t : ℕ} (j : Fin t) : K :=
   (-1 : K) ^ (t-1-j.val) * ((t-1).choose j.val : K)
 
 private lemma weight_ne_zero [CharP K p] [Fact p.Prime] (ht : t-1 < p) (j : Fin t) :

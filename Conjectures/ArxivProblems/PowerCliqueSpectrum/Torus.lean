@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyDensitySpectrum
-import Conjectures.ArxivProblems.GeneralizedPaleyStability
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyDensitySpectrum
+public import Conjectures.ArxivProblems.GeneralizedPaleyStability
+
+@[expose] public section
 
 /-!
 # Simultaneous power classes on the base line
@@ -891,7 +896,7 @@ variable {E : Type*} [Field E] {p q a c m k l : ℕ}
 
 def Adj (q c : ℕ) (x y : E) : Prop := (x-y)^c = (x^q-y^q)^c
 
-def nb (T V : Finset E) (q c : ℕ) := by
+def nb (T V : Finset E) (q c : ℕ) : Finset E := by
   classical
   exact T.filter fun x => ∀ v ∈ V, Adj q c x v
 

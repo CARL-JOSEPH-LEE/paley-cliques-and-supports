@@ -120,3 +120,14 @@ lake env lean Audit.lean
 作者为李忠恕。感谢 [Our Goldbach 社区](https://www.goldbach.tech/) 提供公开验证与存档基础设施。本工作主要借助人工智能进行数学探索、形式化、文献检索、撰写与修订。形式化验证覆盖所列数学命题，文献史与优先权判断需要独立核查。
 
 完整引用信息见 [CITATION.cff](CITATION.cff)。Hexagon 预印本采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。仓库代码按 [Apache 2.0 许可证](LICENSE) 分发，原始证明来源和第三方许可见 [来源说明](NOTICE)。
+
+## Palomar 核验版本
+
+本分支将论文配套代码迁移到 Lean 模块系统。上文的历史链接、文件哈希及原样保留的说明均对应[迁移前的版本](https://github.com/CARL-JOSEPH-LEE/paley-cliques-and-supports/tree/6c15be61173c93bcf60b63e10662ebb2e9808b21)。
+
+核验范围见[独立命题](Challenge.lean)、[证明入口](Solution.lean)和[来源与范围说明](formalization.yaml)。命题文件按核验规范留空。证明入口单独导入已证明的模块，不导入命题文件。
+
+```sh
+lake exe cache get
+lake build Challenge Solution
+```

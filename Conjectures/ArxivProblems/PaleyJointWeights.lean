@@ -1,9 +1,14 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyJointWeights.Lifting
-import Conjectures.ArxivProblems.PaleyJointWeights.Counting
-import Conjectures.ArxivProblems.PaleyJointWeights.Patterns
-import Conjectures.ArxivProblems.PaleySupportGap
-import Conjectures.ArxivProblems.PowerCliqueSpectrum
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyJointWeights.Lifting
+public import Conjectures.ArxivProblems.PaleyJointWeights.Counting
+public import Conjectures.ArxivProblems.PaleyJointWeights.Patterns
+public import Conjectures.ArxivProblems.PaleySupportGap
+public import Conjectures.ArxivProblems.PowerCliqueSpectrum
+
+@[expose] public section
 
 /-!
 # Sharp joint weights of Paley eigenspaces

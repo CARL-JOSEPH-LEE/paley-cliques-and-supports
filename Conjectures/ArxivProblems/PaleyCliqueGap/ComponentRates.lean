@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.EarlyRanks
-import Conjectures.ArxivProblems.PaleyCliqueGap.Caps
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.EarlyRanks
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Caps
+
+@[expose] public section
 
 /-! A component of bidegree (1,1) gives a fractional linear agreement. -/
 

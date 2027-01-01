@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PowerCliqueSpectrum
-import Conjectures.ArxivProblems.PaleySupportGap
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PowerCliqueSpectrum
+public import Conjectures.ArxivProblems.PaleySupportGap
+
+@[expose] public section
 
 /-!
 # Bounding irreducible components of the support
@@ -462,7 +467,8 @@ theorem bound {b : ℕ} {G : K[X][Y]} {S : Finset K}
   have hn : b ≠ 0 := by omega
   have hA : ¬G ∣ dx G := by
     intro he
-    have h := derivative_ne_of_small (p := p) (swap.injective.ne hi.ne_zero)
+    have hG : swap G ≠ 0 := by simpa only [map_zero] using swap.injective.ne hi.ne_zero
+    have h := derivative_ne_of_small (p := p) hG
       (F := swap G) (by change xdeg G ≠ 0; omega) (by change xdeg G < p; omega)
     have h' : swap G ∣ (swap G).derivative := by
       simpa only [dx,swap_swap_apply] using map_dvd swap he
@@ -531,8 +537,10 @@ def cost (F : K[X][Y]) := xdeg F + F.natDegree
 
 omit [Fintype K] in
 lemma cost_mul (hf : F ≠ 0) (hg : G ≠ 0) : cost (F*G) = cost F + cost G := by
+  have hF : swap F ≠ 0 := by simpa only [map_zero] using swap.injective.ne hf
+  have hG : swap G ≠ 0 := by simpa only [map_zero] using swap.injective.ne hg
   simp only [cost,xdeg,map_mul,natDegree_mul hf hg,
-    natDegree_mul (swap.injective.ne hf) (swap.injective.ne hg)]
+    natDegree_mul hF hG]
   omega
 
 /-- Weighted evaluation in the square of side r+1. -/

@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.SignedCurve
-import Conjectures.ArxivProblems.PaleyCliqueGap.Pencil
-import Conjectures.ArxivProblems.PaleyCliqueGap.Kernels
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.SignedCurve
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Pencil
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Kernels
+
+@[expose] public section
 
 noncomputable section
 

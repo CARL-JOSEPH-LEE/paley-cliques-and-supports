@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.DigitShifts
-import Conjectures.ArxivProblems.PaleyCliqueGap.Specialization
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.DigitShifts
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Specialization
+
+@[expose] public section
 
 /-! Evaluation of a block polynomial at a power of its first variable. -/
 

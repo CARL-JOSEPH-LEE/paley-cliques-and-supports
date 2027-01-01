@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.CompositePower
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.CompositePower
+
+@[expose] public section
 
 /-! Specializations of the linear and inseparable estimates at q=125. -/
 

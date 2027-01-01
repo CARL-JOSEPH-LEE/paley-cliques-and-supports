@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.CubicGraphs
-import Conjectures.ArxivProblems.PaleyCliqueGap.CubicCosts
-import Conjectures.ArxivProblems.PaleyCliqueGap.CubicInputs
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.CubicGraphs
+public import Conjectures.ArxivProblems.PaleyCliqueGap.CubicCosts
+public import Conjectures.ArxivProblems.PaleyCliqueGap.CubicInputs
+
+@[expose] public section
 
 noncomputable section
 

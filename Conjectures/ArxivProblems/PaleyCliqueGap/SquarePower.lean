@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.SquareGraphs
-import Conjectures.ArxivProblems.PaleyCliqueGap.DigitShifts
-import Conjectures.ArxivProblems.PaleyCliqueGap.Caps
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.SquareGraphs
+public import Conjectures.ArxivProblems.PaleyCliqueGap.DigitShifts
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Caps
+
+@[expose] public section
 
 /-! From the signed marked identity to the square-parameter contradiction. -/
 

@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleySupportGap
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleySupportGap
+
+@[expose] public section
 
 namespace PaleyApplication
 

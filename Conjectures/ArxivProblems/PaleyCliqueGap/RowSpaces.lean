@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.ArxivProblems.PaleyCliqueGap.Intersections
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.ArxivProblems.PaleyCliqueGap.Intersections
+
+@[expose] public section
 
 /-! Polynomial row spaces. The inner variable X is the coefficient variable
 of the row module, and the powers of the outer variable Y label coordinates. -/
